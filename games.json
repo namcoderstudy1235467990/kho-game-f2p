@@ -80,14 +80,14 @@
  {
   "slug": "sieu-tan-tinh",
   "title": "Siêu Tân Tinh",
-  "genre": "Game trình duyệt",
-  "desc": "Game trình duyệt đầu tay của Nam, chạy ngay trên web.",
-  "url": "https://sieutantinh.pages.dev",
-  "cover": "",
-  "controls": "",
+  "genre": "Bắn súng · Sinh tồn",
+  "desc": "Tàu tự bắn, bạn lo lái. Nhặt mảnh sao, lên cấp, chọn vũ khí và trụ 8 phút giữa bầy quái vũ trụ.",
+  "url": "https://sieutantinh.pages.dev/",
+  "cover": "templates/cover-sieu-tan-tinh.jpg",
+  "controls": "WASD/mũi tên hoặc giữ chuột để lái · Space Bùng Nổ · Điện thoại: chạm và kéo để lái",
   "credit": "",
-  "about": "Siêu Tân Tinh là game trình duyệt đầu tay của Nam, chơi miễn phí ngay trên web, không cần cài đặt.",
-  "keywords": "game trình duyệt, game online miễn phí",
-  "genre_en": "Casual"
+  "about": "Siêu Tân Tinh là game bắn súng sinh tồn vũ trụ chơi miễn phí ngay trên trình duyệt, cả máy tính lẫn điện thoại. Tàu tự bắn, bạn chỉ cần lái né bầy quái, nhặt mảnh sao để lên cấp, chọn vũ khí mới và trụ đủ 8 phút.",
+  "keywords": "game bắn súng, game sinh tồn, game vũ trụ, game bắn quái, game online miễn phí",
+  "genre_en": "Shooter, Survival"
  }
 ]
