@@ -10,7 +10,17 @@
   "credit": "Người 3D: Microsoft Rocketbox (MIT); đồ ăn & đường phố: Kenney (CC0) — xem games/ca-vien-chien/credits.html",
   "about": "Xe Cá Viên Chiên Cô Ba là game 3D mô phỏng bán hàng và nấu ăn, chơi miễn phí trên trình duyệt. Khách hàng 3D tả thực đi trên phố đến gọi món: cá viên, bò viên, xúc xích, xiên rau củ với tương ớt hoặc tương đen. Bạn thả xiên vào chảo dầu, canh lúc vàng giòn, bỏ vào ly, rưới tương và giao thật nhanh để nhận tiền và tip. Đạt mục tiêu mỗi ngày để mở món mới và nâng cấp xe hàng: thêm chỗ chiên, lửa to, quạt mát, bảng hiệu đèn LED. Tiến độ được tự lưu.",
   "keywords": "game bán hàng, game nấu ăn 3d, game cá viên chiên, game bán đồ ăn, game quản lý cửa hàng, game online miễn phí",
-  "genre_en": "Cooking Simulation"
+  "genre_en": "Cooking Simulation",
+  "highlights": [
+   "Khách hàng 3D tả thực đi trên phố Sài Gòn đến gọi món",
+   "Nhiều món: cá viên, bò viên, xúc xích, xiên rau củ, tương ớt hoặc tương đen",
+   "Canh lửa cho xiên vàng giòn, giao nhanh để nhận thêm tiền tip",
+   "Đạt mục tiêu mỗi ngày để mở món mới và nâng cấp xe hàng: thêm chỗ chiên, lửa to, quạt mát, bảng hiệu đèn LED",
+   "Chỉ cần bấm hoặc chạm, chơi tốt trên điện thoại",
+   "Tiến độ được tự lưu"
+  ],
+  "howto": "Bấm vào đĩa đồ sống để thả xiên vào chảo dầu, đợi chín vàng rồi bỏ vào ly, rưới đúng loại tương khách gọi, sau đó bấm vào bong bóng của khách để giao món. Giao càng nhanh, khách càng vui và tip càng nhiều.",
+  "who": "Hợp với người thích game nấu ăn, bán hàng, quản lý cửa hàng nhẹ nhàng, chơi vài phút mỗi lần."
  },
  {
   "slug": "huyen-thoai-rung-xanh",
@@ -23,7 +33,18 @@
   "credit": "Nhân vật & hoạt ảnh: Quaternius (CC0); cảnh vật & âm thanh: Kenney (CC0) — xem games/huyen-thoai-rung-xanh/credits.html",
   "about": "Huyền Thoại Rừng Xanh là game nhập vai hành động 3D thế giới mở chơi miễn phí trên trình duyệt. Bạn tự tạo người hùng nam hoặc nữ (chọn kiểu tóc, màu tóc, màu trang phục), khám phá khu rừng quanh làng Thanh Mộc, nhận nhiệm vụ từ Già Làng, chiến đấu bằng combo kiếm, lăn né, đỡ đòn và tuyệt kỹ. Lên cấp, nhận đại kiếm, áo kiểm lâm, khiên hiệp sĩ, rồi đánh bại Tù Trưởng Orc và Rồng Lửa. Tiến độ được tự lưu.",
   "keywords": "game 3d thế giới mở, game nhập vai 3d, game tạo nhân vật, game đánh rồng, game hành động 3d, game online miễn phí",
-  "genre_en": "Open-world Action RPG"
+  "genre_en": "Open-world Action RPG",
+  "highlights": [
+   "Tự tạo người hùng nam hoặc nữ: chọn kiểu tóc, màu tóc, màu trang phục",
+   "Thế giới mở 3D quanh làng Thanh Mộc để tự do khám phá",
+   "Nhận nhiệm vụ từ Già Làng, đánh sói và orc",
+   "Chiến đấu bằng combo kiếm, lăn né, đỡ đòn và tuyệt kỹ",
+   "Lên cấp, nhận đại kiếm, áo kiểm lâm, khiên hiệp sĩ",
+   "Trùm cuối: Tù Trưởng Orc và Rồng Lửa trên đỉnh núi",
+   "Tiến độ được tự lưu"
+  ],
+  "howto": "Dùng WASD để chạy, chuột trái để chém, kéo chuột phải để xoay camera. Nhấn Space để lăn né, F để đỡ đòn, L để dùng tuyệt kỹ, H để uống bình máu và E để nói chuyện với nhân vật trong làng.",
+  "who": "Hợp với người thích game nhập vai hành động 3D, khám phá thế giới mở và đánh trùm."
  },
  {
   "slug": "hiep-si-ham-nguc",
@@ -36,7 +57,17 @@
   "credit": "Mô hình 3D: KayKit – Kay Lousberg (CC0); âm thanh: Kenney (CC0) — xem games/hiep-si-ham-nguc/credits.html",
   "about": "Hiệp Sĩ Hầm Ngục là game hành động nhập vai 3D chơi miễn phí trên trình duyệt. Chọn một trong ba người hùng (Hiệp Sĩ, Chiến Binh, Pháp Sư), chiến đấu với đội quân xương khô qua 10 căn phòng hầm ngục, đánh combo, lăn né và dùng tuyệt kỹ. Hạ quái để nhận kinh nghiệm, lên cấp và chọn sức mạnh mới như hút máu, chí mạng, tốc đánh. Đánh bại Đội Trưởng Xương và Vua Xương để chiến thắng. Tiến độ được tự lưu.",
   "keywords": "game 3d đánh quái, game nhập vai 3d, game hành động 3d, game lên cấp, game chặt chém, game online miễn phí",
-  "genre_en": "Action RPG"
+  "genre_en": "Action RPG",
+  "highlights": [
+   "Ba người hùng để chọn: Hiệp Sĩ, Chiến Binh, Pháp Sư",
+   "10 căn phòng hầm ngục đầy quái xương khô",
+   "Đánh combo, lăn né và dùng tuyệt kỹ",
+   "Lên cấp và chọn sức mạnh mới như hút máu, chí mạng, tốc đánh",
+   "Trùm: Đội Trưởng Xương và Vua Xương",
+   "Có nút cảm ứng cho điện thoại, tiến độ được tự lưu"
+  ],
+  "howto": "Dùng WASD để chạy, J hoặc chuột trái để đánh, Space để lăn né và L hoặc chuột phải để dùng tuyệt kỹ. Trên điện thoại có sẵn nút bấm cảm ứng. Hạ quái để lấy kinh nghiệm, mỗi lần lên cấp hãy chọn một sức mạnh hợp với lối đánh của bạn.",
+  "who": "Hợp với người thích game chặt chém, đánh quái lên cấp kiểu hầm ngục."
  },
  {
   "slug": "robot-nhay-may",
@@ -49,7 +80,17 @@
   "credit": "Mô hình 3D & âm thanh: Kenney (CC0) — xem games/robot-nhay-may/credits.html",
   "about": "Rô-bốt Nhảy Mây là game phiêu lưu 3D chơi miễn phí trên trình duyệt, dễ chơi cho trẻ em. Bạn điều khiển chú rô-bốt nhỏ chạy, nhảy và nhảy đôi qua 6 màn trên các hòn đảo mây: bục di chuyển, bục rơi, mây đệm nhún, khối gạch có xu và rô-bốt bay tuần tra. Nhặt hết xu và về đích thật nhanh để giành đủ 3 sao. Chơi được trên máy tính và điện thoại, tiến độ được tự lưu.",
   "keywords": "game 3d, game 3d online, game nhảy, game cho trẻ em, game phiêu lưu 3d, game online miễn phí",
-  "genre_en": "3D Platformer"
+  "genre_en": "3D Platformer",
+  "highlights": [
+   "6 màn chơi trên các hòn đảo mây",
+   "Chạy, nhảy và nhảy đôi qua bục di chuyển, bục rơi, mây đệm nhún",
+   "Khối gạch có xu và rô-bốt bay tuần tra",
+   "Nhặt hết xu và về đích nhanh để giành đủ 3 sao",
+   "Dễ chơi, phù hợp cho trẻ em",
+   "Chơi được trên máy tính và điện thoại, tiến độ được tự lưu"
+  ],
+  "howto": "Dùng phím mũi tên hoặc WASD để chạy, Space để nhảy (bấm hai lần để nhảy đôi), Q và E để xoay camera. Trên điện thoại có nút cảm ứng. Đạp lên quái bay để hạ chúng và chạy tới lá cờ để qua màn.",
+  "who": "Hợp với các bạn nhỏ và người thích game nhảy đảo 3D vui vẻ, nhẹ nhàng."
  },
  {
   "slug": "ngon-den-rung-suong",
@@ -62,7 +103,17 @@
   "credit": "Đồ họa: Ninja Adventure Asset Pack — Pixel-boy & AAA (CC0)",
   "about": "Ngọn Đèn Rừng Sương là game nhập vai hành động phiêu lưu có cốt truyện, chơi miễn phí ngay trên trình duyệt. Bạn vào vai Lam, rời Làng Đom Đóm băng qua Rừng Thì Thầm và Phế Tích Nguyệt Thạch để tìm ba mảnh Tàn Lửa, lên cấp, rèn kiếm và đánh bại các trùm. Game có đồ họa pixel, ánh sáng đèn đuốc, sương mù và chơi được cả trên điện thoại.",
   "keywords": "game nhập vai, game phiêu lưu, game hành động, game pixel, game RPG online",
-  "genre_en": "Action RPG"
+  "genre_en": "Action RPG",
+  "highlights": [
+   "Cốt truyện phiêu lưu: Lam đi tìm ba mảnh Tàn Lửa và người thầy mất tích",
+   "Hành trình qua Làng Đom Đóm, Rừng Thì Thầm, Phế Tích Nguyệt Thạch",
+   "Chiến đấu, lên cấp, rèn kiếm và đánh bại các trùm",
+   "Đối đầu Cóc Chúa trong Đền Sương",
+   "Đồ họa pixel với ánh sáng đèn đuốc và sương mù",
+   "Chơi được cả trên điện thoại"
+  ],
+  "howto": "Dùng WASD để di chuyển, J hoặc chuột trái để đánh, Shift để lướt và E để nói chuyện với dân làng. Hãy trò chuyện với mọi người để biết bước tiếp theo của hành trình.",
+  "who": "Hợp với người thích game nhập vai pixel có cốt truyện và khám phá."
  },
  {
   "slug": "linh-thu-ky",
@@ -75,7 +126,17 @@
   "credit": "Hình ảnh: dự án Tuxemon (CC BY-SA 4.0 / CC BY / CC0) — xem games/linh-thu-ky/credits.html",
   "about": "Linh Thú Ký là game nhập vai đánh theo lượt kiểu thu phục quái vật, chơi miễn phí trên trình duyệt. Chọn linh thú khởi đầu, vào bãi cỏ rậm gặp linh thú hoang dã, làm yếu rồi thu phục chúng. Có 36 loài, 7 hệ khắc chế nhau, lên cấp, học chiêu, tiến hóa và thách đấu các cao thủ để trở thành Nhà Vô Địch Thung Lũng. Tiến độ được tự lưu.",
   "keywords": "game đánh theo lượt, game thu phục quái vật, game giống pokemon, game nhập vai, game online miễn phí",
-  "genre_en": "Turn-based RPG"
+  "genre_en": "Turn-based RPG",
+  "highlights": [
+   "36 loài linh thú để thu phục",
+   "7 hệ khắc chế lẫn nhau",
+   "Chiến đấu theo lượt: làm yếu linh thú hoang dã rồi thu phục",
+   "Lên cấp, học chiêu mới và tiến hóa",
+   "Thách đấu các cao thủ để trở thành Nhà Vô Địch Thung Lũng",
+   "Tiến độ được tự lưu"
+  ],
+  "howto": "Dùng WASD để di chuyển, E để nói chuyện và chọn, Q để xem đội hình, Esc để quay lại. Bước vào bãi cỏ rậm để gặp linh thú hoang dã, dùng chiêu khắc hệ để làm yếu chúng trước khi thu phục.",
+  "who": "Hợp với người thích game đánh theo lượt, thu phục quái vật kiểu Pokémon."
  },
  {
   "slug": "sieu-tan-tinh",
