@@ -3,29 +3,31 @@
   "slug": "ca-vien-chien",
   "title": "Xe Cá Viên Chiên Cô Ba",
   "genre": "3D · Bán hàng, nấu ăn",
-  "desc": "Đứng quầy cá viên chiên giữa phố Sài Gòn: chiên vàng giòn, rưới đúng tương, giao nhanh cho khách để kiếm tiền và nâng cấp xe hàng.",
+  "desc": "Đứng quầy cá viên chiên giữa phố Sài Gòn: chiên vàng giòn, rưới đúng tương, pha nước, chiều khách vội và khách sộp để kiếm tiền và nâng cấp xe hàng.",
   "url": "games/ca-vien-chien/",
   "cover": "games/ca-vien-chien/cover.png",
-  "controls": "Chỉ cần bấm/chạm: đĩa đồ sống → chảo dầu → ly → tương → bấm bong bóng của khách để giao",
+  "controls": "Bấm/chạm: đĩa đồ sống → chảo dầu → ly → tương → giao · Phím tắt: 1–7 món · Space vớt · Q/W/E tương · A/S/D nước · Enter giao · X bỏ · P tạm dừng",
   "credit": "Người 3D: Microsoft Rocketbox (MIT); đồ ăn & đường phố: Kenney (CC0) — xem games/ca-vien-chien/credits.html",
-  "about": "Xe Cá Viên Chiên Cô Ba là game 3D mô phỏng bán hàng và nấu ăn, chơi miễn phí trên trình duyệt. Khách hàng 3D tả thực đi trên phố đến gọi món: cá viên, bò viên, xúc xích, xiên rau củ với tương ớt hoặc tương đen. Bạn thả xiên vào chảo dầu, canh lúc vàng giòn, bỏ vào ly, rưới tương và giao thật nhanh để nhận tiền và tip. Đạt mục tiêu mỗi ngày để mở món mới và nâng cấp xe hàng: thêm chỗ chiên, lửa to, quạt mát, bảng hiệu đèn LED. Tiến độ được tự lưu.",
+  "about": "Xe Cá Viên Chiên Cô Ba là game 3D mô phỏng bán hàng và nấu ăn, chơi miễn phí trên trình duyệt. Khách hàng 3D tả thực đi trên phố đến gọi món: cá viên, bò viên, xúc xích, xiên rau củ, há cảo, khoai tây chiên, trứng cút, với tương ớt, tương đen hoặc sốt phô mai, kèm trà tắc, nước ngọt hay trà sữa. Bạn thả xiên vào chảo dầu, canh lúc vàng giòn, bỏ vào ly, rưới tương và giao thật nhanh để nhận tiền và tip. Khách đang vội cho tip gấp đôi nhưng ít kiên nhẫn, khách sộp trả hậu hơn, và giờ cao điểm thì khách kéo tới đông. Mỗi ngày có một thử thách riêng và được chấm từ 1 đến 3 sao. Dùng tiền để nâng cấp xe hàng: thêm chỗ chiên, lửa to, dầu chiên xịn, quạt mát, tủ nước mát, bảng hiệu đèn LED. Tiến độ được tự lưu.",
   "keywords": "game bán hàng, game nấu ăn 3d, game cá viên chiên, game bán đồ ăn, game quản lý cửa hàng, game online miễn phí",
   "genre_en": "Cooking Simulation",
   "highlights": [
    "Khách hàng 3D tả thực đi trên phố Sài Gòn đến gọi món",
-   "Nhiều món: cá viên, bò viên, xúc xích, xiên rau củ, tương ớt hoặc tương đen",
-   "Canh lửa cho xiên vàng giòn, giao nhanh để nhận thêm tiền tip",
-   "Đạt mục tiêu mỗi ngày để mở món mới và nâng cấp xe hàng: thêm chỗ chiên, lửa to, quạt mát, bảng hiệu đèn LED",
-   "Chỉ cần bấm hoặc chạm, chơi tốt trên điện thoại",
-   "Tiến độ được tự lưu"
+   "Nhiều món: cá viên, bò viên, xúc xích, xiên rau củ, há cảo, khoai tây chiên, trứng cút",
+   "Tương ớt, tương đen, sốt phô mai và nước uống: trà tắc, nước ngọt, trà sữa",
+   "Khách vội tip gấp đôi, khách sộp trả hậu, giờ cao điểm khách kéo tới đông",
+   "Thử thách mỗi ngày và chấm từ 1 đến 3 sao",
+   "Nâng cấp xe hàng: thêm chỗ chiên, lửa to, dầu xịn, quạt mát, tủ nước, đèn LED",
+   "Chạm là chơi trên điện thoại, có phím tắt trên máy tính, tiến độ được tự lưu"
   ],
-  "howto": "Bấm vào đĩa đồ sống để thả xiên vào chảo dầu, đợi chín vàng rồi bỏ vào ly, rưới đúng loại tương khách gọi, sau đó bấm vào bong bóng của khách để giao món. Giao càng nhanh, khách càng vui và tip càng nhiều.",
+  "howto": "Bấm vào đĩa đồ sống để thả xiên vào chảo dầu, đợi chín vàng rồi bỏ vào ly, rưới đúng loại tương khách gọi, thêm nước nếu khách muốn, sau đó bấm vào bong bóng của khách để giao món. Giao càng nhanh, khách càng vui và tip càng nhiều. Trên máy tính có phím tắt: 1 đến 7 chọn món, Space vớt, Q/W/E chọn tương, A/S/D chọn nước, Enter giao, X bỏ, P tạm dừng.",
   "who": "Hợp với người thích game nấu ăn, bán hàng, quản lý cửa hàng nhẹ nhàng, chơi vài phút mỗi lần.",
   "tags": [
    "3D",
    "Nấu ăn"
   ],
-  "added": "2026-11-13"
+  "added": "2026-11-13",
+  "updated": "2026-12-11"
  },
  {
   "slug": "huyen-thoai-rung-xanh",
