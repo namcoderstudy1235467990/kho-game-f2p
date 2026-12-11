@@ -1197,7 +1197,7 @@ function restCamp() {
   const night = isNight();
   dlg(null, 'Lửa trại', night ? 'Ánh lửa ấm áp xua tan cái lạnh của đêm rừng. Ngủ một giấc tới sáng nhé?' : 'Ngồi nghỉ bên lửa một lát cho lại sức?', [
     [night ? '😴 Ngủ tới sáng (hồi đầy máu)' : '🔥 Nghỉ ngơi (hồi đầy máu)', () => {
-      if (night) { if (save.tod > 0.5) save.day++; save.tod = 0.26; } else save.tod = Math.min(0.7, save.tod + 0.12);
+      if (night) { if (save.tod > 0.5) save.day++; save.tod = 0.29; } else save.tod = Math.min(0.7, save.tod + 0.12);
       P.hp = stats().maxHp; P.poison = 0; P.st = 100; closeDlg(); sfx('potion', 0.5, 0.8); puff(P.pos.clone().setY(1), 0xffd08a, 16, true);
       banner(night ? 'Một ngày mới' : 'Đã nghỉ ngơi', night ? 'Ngày ' + save.day + ' · Máu đã hồi đầy' : 'Máu đã hồi đầy'); updateDay(0, true);
     }], ['Thôi', closeDlg, 'gray']]);
