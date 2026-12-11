@@ -92,30 +92,32 @@
   "slug": "robot-nhay-may",
   "title": "Rô-bốt Nhảy Mây",
   "genre": "3D · Phiêu lưu nhảy đảo",
-  "desc": "Điều khiển chú rô-bốt nhảy qua các đảo trên mây, nhặt xu vàng, đạp quái bay và về tới lá cờ. 6 màn, hợp với các bạn nhỏ.",
+  "desc": "Điều khiển chú rô-bốt nhảy qua 12 màn trên 3 vùng trời, nhặt xu vàng, tìm ngọc bí mật và hạ Vua Rô-bốt. Có Chế độ Bé cho các bạn nhỏ.",
   "url": "games/robot-nhay-may/",
   "cover": "games/robot-nhay-may/cover.png",
-  "controls": "Mũi tên/WASD chạy · Space nhảy (2 lần = nhảy đôi) · Q/E xoay camera · Có nút cảm ứng trên điện thoại",
+  "controls": "Mũi tên/WASD chạy · Space nhảy (2 lần = nhảy đôi) · Q/E xoay camera · P tạm dừng · M nhạc · Có nút cảm ứng",
   "credit": "Mô hình 3D & âm thanh: Kenney (CC0) — xem games/robot-nhay-may/credits.html",
-  "about": "Rô-bốt Nhảy Mây là game phiêu lưu 3D chơi miễn phí trên trình duyệt, dễ chơi cho trẻ em. Bạn điều khiển chú rô-bốt nhỏ chạy, nhảy và nhảy đôi qua 6 màn trên các hòn đảo mây: bục di chuyển, bục rơi, mây đệm nhún, khối gạch có xu và rô-bốt bay tuần tra. Nhặt hết xu và về đích thật nhanh để giành đủ 3 sao. Chơi được trên máy tính và điện thoại, tiến độ được tự lưu.",
+  "about": "Rô-bốt Nhảy Mây là game phiêu lưu 3D chơi miễn phí trên trình duyệt, dễ chơi cho trẻ em. Bạn điều khiển chú rô-bốt nhỏ chạy, nhảy và nhảy đôi qua 12 màn trên 3 vùng trời: Đảo Mây, Xứ Tuyết và Pháo Đài Bánh Răng, với bục di chuyển, mây đệm nhún, hồ băng trơn, băng chuyền, lưỡi cưa xoay và cửa khóa cần tìm chìa. Mỗi màn có một viên ngọc bí mật, và màn cuối là trận đấu với Vua Rô-bốt. Dùng xu nhặt được để đổi sang 5 nhân vật khác. Bật Chế độ Bé để có 5 tim và rơi xuống không bị mất tim. Chơi được trên máy tính và điện thoại, tiến độ được tự lưu.",
   "keywords": "game 3d, game 3d online, game nhảy, game cho trẻ em, game phiêu lưu 3d, game online miễn phí",
   "genre_en": "3D Platformer",
   "highlights": [
-   "6 màn chơi trên các hòn đảo mây",
-   "Chạy, nhảy và nhảy đôi qua bục di chuyển, bục rơi, mây đệm nhún",
-   "Khối gạch có xu và rô-bốt bay tuần tra",
-   "Nhặt hết xu và về đích nhanh để giành đủ 3 sao",
-   "Dễ chơi, phù hợp cho trẻ em",
+   "12 màn chơi trên 3 vùng trời: Đảo Mây, Xứ Tuyết, Pháo Đài Bánh Răng",
+   "Chạy, nhảy và nhảy đôi qua bục di chuyển, mây đệm nhún, hồ băng, băng chuyền, lưỡi cưa",
+   "Mỗi màn có một viên ngọc bí mật để tìm",
+   "Trùm cuối: Vua Rô-bốt",
+   "Dùng xu đổi sang 5 nhân vật khác",
+   "Chế độ Bé: 5 tim, rơi xuống không mất tim",
    "Chơi được trên máy tính và điện thoại, tiến độ được tự lưu"
   ],
-  "howto": "Dùng phím mũi tên hoặc WASD để chạy, Space để nhảy (bấm hai lần để nhảy đôi), Q và E để xoay camera. Trên điện thoại có nút cảm ứng. Đạp lên quái bay để hạ chúng và chạy tới lá cờ để qua màn.",
+  "howto": "Dùng phím mũi tên hoặc WASD để chạy, Space để nhảy (bấm hai lần để nhảy đôi), Q và E hoặc kéo chuột để xoay camera, P để tạm dừng, M để bật tắt nhạc. Trên điện thoại có nút cảm ứng. Đạp lên quái bay để hạ chúng, tìm ngọc bí mật và chạy tới lá cờ để qua màn. Các bạn nhỏ có thể bật Chế độ Bé ở màn hình chính.",
   "who": "Hợp với các bạn nhỏ và người thích game nhảy đảo 3D vui vẻ, nhẹ nhàng.",
   "tags": [
    "3D",
    "Phiêu lưu",
    "Trẻ em"
   ],
-  "added": "2026-11-13"
+  "added": "2026-11-13",
+  "updated": "2026-12-11"
  },
  {
   "slug": "ngon-den-rung-suong",
