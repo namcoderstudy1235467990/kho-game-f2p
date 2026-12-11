@@ -1,0 +1,24 @@
+# Cloudflare Pages: tiêu đề HTTP cho các tệp.
+# Ảnh bìa, mô hình 3D, âm thanh, thư viện game ít khi đổi: cho trình duyệt giữ 4 giờ, sau đó vẫn dùng bản cũ
+# trong lúc tải bản mới ngầm (stale-while-revalidate), nên người chơi quay lại vào game nhanh hơn.
+# Trang HTML không nằm trong danh sách này nên luôn là bản mới nhất.
+/*
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Content-Type-Options: nosniff
+
+/img/*
+  Cache-Control: public, max-age=14400, stale-while-revalidate=604800
+/games/:game/cover.png
+  Cache-Control: public, max-age=14400, stale-while-revalidate=604800
+/games/:game/assets/*
+  Cache-Control: public, max-age=14400, stale-while-revalidate=604800
+/games/:game/models/*
+  Cache-Control: public, max-age=14400, stale-while-revalidate=604800
+/games/:game/m/*
+  Cache-Control: public, max-age=14400, stale-while-revalidate=604800
+/games/:game/sounds/*
+  Cache-Control: public, max-age=14400, stale-while-revalidate=604800
+/games/:game/sprites/*
+  Cache-Control: public, max-age=14400, stale-while-revalidate=604800
+/games/:game/lib/*
+  Cache-Control: public, max-age=14400, stale-while-revalidate=604800
