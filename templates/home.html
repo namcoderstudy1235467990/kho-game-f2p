@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kho Game F2P — Kho game online miễn phí, chơi ngay trên trình duyệt</title>
-<meta name="description" content="Kho Game F2P: kho game online miễn phí chơi ngay trên trình duyệt, không cần tải, không cần cài đặt. Game nhập vai, phiêu lưu, đánh theo lượt, chơi được trên điện thoại và máy tính.">
-<meta name="keywords" content="kho game, kho game f2p, kho game online, game online miễn phí, game trình duyệt, chơi game không cần tải, game nhập vai, game free to play">
+<meta name="description" content="Kho Game F2P: kho game online miễn phí chơi ngay trên trình duyệt, không cần tải, không cần cài đặt. Game nhập vai, phiêu lưu, đánh theo lượt, game 3D, chơi được trên điện thoại và máy tính.">
+<meta name="keywords" content="kho game, kho game f2p, kho game online, game online miễn phí, game trình duyệt, chơi game không cần tải, game nhập vai, game 3d, game free to play">
 <link rel="canonical" href="{{SITE}}/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Kho Game F2P">
@@ -17,12 +17,10 @@
 <meta name="theme-color" content="#0b1020">
 <link rel="icon" href="games/linh-thu-ky/assets/i_ball.png">
 <script type="application/ld+json">{{LD}}</script>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1132142690787198" crossorigin="anonymous"></script>
-<meta name="google-adsense-account" content="ca-pub-1132142690787198">
+{{ADS_HEAD}}
 <script src="ads.js" async></script>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Playfair+Display:ital,wght@0,700;1,500&display=swap" rel="stylesheet">
+{{FONTS}}
 <link rel="stylesheet" href="templates/style.css">
-<style>.gi{border-top:1px solid var(--line);padding:14px 0}.gi h3{margin:0 0 4px;font-size:19px}.gi p{margin:8px 0}.gi a{color:#8fc3ff}</style>
 </head>
 <body>
 <div class="fly" id="fly"></div>
@@ -32,10 +30,20 @@
   <div class="rule"></div>
 </header>
 <main>
-  <h2 style="position:absolute;left:-9999px">Danh sách game</h2>
-  <div class="grid">
+{{HERO}}
+  <div class="recent" id="recent" hidden><h2>Chơi gần đây</h2><div class="rlist" id="rlist"></div></div>
+  <div class="bar" id="bar">
+    <label class="search"><span class="sr">Tìm game</span><input id="q" type="search" placeholder="Tìm game: 3D, nhập vai, linh thú…" autocomplete="off" enterkeyhint="search"></label>
+    <div class="chips" role="group" aria-label="Lọc theo thể loại">
+{{CHIPS}}
+    </div>
+  </div>
+  <h2 class="sr">Danh sách game</h2>
+  <p class="count" id="count" aria-live="polite"></p>
+  <div class="grid" id="grid">
 {{CARDS}}
   </div>
+  <p class="empty" id="empty" hidden>Chưa có game nào khớp. <button type="button" id="clear">Xem tất cả game</button></p>
   <div class="ad-slot" aria-label="Quảng cáo"></div>
   <div class="info">
     <section>
@@ -44,35 +52,32 @@
       <p>Hiện kho có {{COUNT}} game: {{NAMES}}. Game mới sẽ tiếp tục được thêm vào.</p>
     </section>
     <section>
-      <h2>Giới thiệu các game trong kho</h2>
-{{ABOUT}}
+      <h2>Thể loại game</h2>
+      <ul>
+{{CATLINKS}}
+      </ul>
     </section>
     <section>
-      <h2>Có những thể loại nào?</h2>
-      <ul>
-        <li><b>Nhập vai phiêu lưu</b> có cốt truyện, chiến đấu thời gian thực và đánh trùm.</li>
-        <li><b>Nhập vai đánh theo lượt</b>: thu phục linh thú, luyện cấp, tiến hóa, thách đấu.</li>
-        <li><b>Game 3D</b>: nhập vai thế giới mở, đánh quái trong hầm ngục, nhảy đảo cho trẻ em.</li>
-        <li><b>Mô phỏng bán hàng, nấu ăn</b>: đứng quầy cá viên chiên, nâng cấp xe hàng.</li>
-        <li><b>Bắn súng sinh tồn</b>: lái tàu vũ trụ né bầy quái.</li>
-        <li><b>Game trình duyệt nhẹ</b>, chơi nhanh vài phút.</li>
-      </ul>
+      <h2>Giới thiệu các game trong kho</h2>
+{{ABOUT}}
     </section>
     <section>
       <h2>Câu hỏi thường gặp</h2>
       <p><b>Có mất tiền không?</b> Không. Mọi game đều miễn phí.</p>
       <p><b>Chơi trên điện thoại được không?</b> Được. Game có cần điều khiển ảo và nút bấm trên màn hình cảm ứng.</p>
       <p><b>Tiến độ có được lưu không?</b> Một số game tự lưu trên trình duyệt của bạn, ví dụ Linh Thú Ký.</p>
+      <p><b>Tìm game nhanh thế nào?</b> Gõ tên hoặc thể loại vào ô tìm kiếm (không cần gõ dấu), hoặc bấm nút thể loại phía trên danh sách.</p>
     </section>
   </div>
 </main>
 <footer>
-  <nav><a href="gioi-thieu.html">Giới thiệu</a>·<a href="chinh-sach-bao-mat.html">Chính sách bảo mật</a></nav>
+  <nav><a href="gioi-thieu">Giới thiệu</a>·<a href="chinh-sach-bao-mat">Chính sách bảo mật</a></nav>
+  <nav class="cats">{{FOOTCATS}}</nav>
   {{CREDITS}}<br>Phần mềm &amp; thiết kế: Phạm Vũ Hoài Nam
 </footer>
 <script>
-(function(){var f=document.getElementById('fly');for(var i=0;i<22;i++){var d=document.createElement('i');d.style.left=Math.random()*100+'%';d.style.top=(30+Math.random()*70)+'%';d.style.animationDelay=(-Math.random()*9)+'s';d.style.animationDuration=(7+Math.random()*7)+'s';f.appendChild(d)}
-document.querySelectorAll('a.card').forEach(function(a){if(/^https?:/.test(a.getAttribute('href'))){a.target='_blank';a.rel='noopener'}})})();
+(function(){var f=document.getElementById('fly');for(var i=0;i<22;i++){var d=document.createElement('i');d.style.left=Math.random()*100+'%';d.style.top=(30+Math.random()*70)+'%';d.style.animationDelay=(-Math.random()*9)+'s';d.style.animationDuration=(7+Math.random()*7)+'s';f.appendChild(d)}})();
 </script>
+<script src="templates/hub.js" defer></script>
 </body>
 </html>

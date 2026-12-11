@@ -20,7 +20,12 @@
    "Tiến độ được tự lưu"
   ],
   "howto": "Bấm vào đĩa đồ sống để thả xiên vào chảo dầu, đợi chín vàng rồi bỏ vào ly, rưới đúng loại tương khách gọi, sau đó bấm vào bong bóng của khách để giao món. Giao càng nhanh, khách càng vui và tip càng nhiều.",
-  "who": "Hợp với người thích game nấu ăn, bán hàng, quản lý cửa hàng nhẹ nhàng, chơi vài phút mỗi lần."
+  "who": "Hợp với người thích game nấu ăn, bán hàng, quản lý cửa hàng nhẹ nhàng, chơi vài phút mỗi lần.",
+  "tags": [
+   "3D",
+   "Nấu ăn"
+  ],
+  "added": "2026-11-13"
  },
  {
   "slug": "huyen-thoai-rung-xanh",
@@ -44,7 +49,13 @@
    "Tiến độ được tự lưu"
   ],
   "howto": "Dùng WASD để chạy, chuột trái để chém, kéo chuột phải để xoay camera. Nhấn Space để lăn né, F để đỡ đòn, L để dùng tuyệt kỹ, H để uống bình máu và E để nói chuyện với nhân vật trong làng.",
-  "who": "Hợp với người thích game nhập vai hành động 3D, khám phá thế giới mở và đánh trùm."
+  "who": "Hợp với người thích game nhập vai hành động 3D, khám phá thế giới mở và đánh trùm.",
+  "tags": [
+   "3D",
+   "Nhập vai",
+   "Hành động"
+  ],
+  "added": "2026-11-13"
  },
  {
   "slug": "hiep-si-ham-nguc",
@@ -67,7 +78,13 @@
    "Có nút cảm ứng cho điện thoại, tiến độ được tự lưu"
   ],
   "howto": "Dùng WASD để chạy, J hoặc chuột trái để đánh, Space để lăn né và L hoặc chuột phải để dùng tuyệt kỹ. Trên điện thoại có sẵn nút bấm cảm ứng. Hạ quái để lấy kinh nghiệm, mỗi lần lên cấp hãy chọn một sức mạnh hợp với lối đánh của bạn.",
-  "who": "Hợp với người thích game chặt chém, đánh quái lên cấp kiểu hầm ngục."
+  "who": "Hợp với người thích game chặt chém, đánh quái lên cấp kiểu hầm ngục.",
+  "tags": [
+   "3D",
+   "Nhập vai",
+   "Hành động"
+  ],
+  "added": "2026-11-13"
  },
  {
   "slug": "robot-nhay-may",
@@ -90,7 +107,13 @@
    "Chơi được trên máy tính và điện thoại, tiến độ được tự lưu"
   ],
   "howto": "Dùng phím mũi tên hoặc WASD để chạy, Space để nhảy (bấm hai lần để nhảy đôi), Q và E để xoay camera. Trên điện thoại có nút cảm ứng. Đạp lên quái bay để hạ chúng và chạy tới lá cờ để qua màn.",
-  "who": "Hợp với các bạn nhỏ và người thích game nhảy đảo 3D vui vẻ, nhẹ nhàng."
+  "who": "Hợp với các bạn nhỏ và người thích game nhảy đảo 3D vui vẻ, nhẹ nhàng.",
+  "tags": [
+   "3D",
+   "Phiêu lưu",
+   "Trẻ em"
+  ],
+  "added": "2026-11-13"
  },
  {
   "slug": "ngon-den-rung-suong",
@@ -113,7 +136,14 @@
    "Chơi được cả trên điện thoại"
   ],
   "howto": "Dùng WASD để di chuyển, J hoặc chuột trái để đánh, Shift để lướt và E để nói chuyện với dân làng. Hãy trò chuyện với mọi người để biết bước tiếp theo của hành trình.",
-  "who": "Hợp với người thích game nhập vai pixel có cốt truyện và khám phá."
+  "who": "Hợp với người thích game nhập vai pixel có cốt truyện và khám phá.",
+  "tags": [
+   "Nhập vai",
+   "Phiêu lưu",
+   "Hành động",
+   "Pixel"
+  ],
+  "added": "2026-11-12"
  },
  {
   "slug": "linh-thu-ky",
@@ -136,7 +166,15 @@
    "Tiến độ được tự lưu"
   ],
   "howto": "Dùng WASD để di chuyển, E để nói chuyện và chọn, Q để xem đội hình, Esc để quay lại. Bước vào bãi cỏ rậm để gặp linh thú hoang dã, dùng chiêu khắc hệ để làm yếu chúng trước khi thu phục.",
-  "who": "Hợp với người thích game đánh theo lượt, thu phục quái vật kiểu Pokémon."
+  "who": "Hợp với người thích game đánh theo lượt, thu phục quái vật kiểu Pokémon.",
+  "tags": [
+   "Nhập vai",
+   "Theo lượt",
+   "Pixel"
+  ],
+  "added": "2026-11-13",
+  "updated": "2026-12-02",
+  "featured": true
  },
  {
   "slug": "sieu-tan-tinh",
@@ -149,6 +187,11 @@
   "credit": "",
   "about": "Siêu Tân Tinh là game bắn súng sinh tồn vũ trụ chơi miễn phí ngay trên trình duyệt, cả máy tính lẫn điện thoại. Tàu tự bắn, bạn chỉ cần lái né bầy quái, nhặt mảnh sao để lên cấp, chọn vũ khí mới và trụ đủ 8 phút.",
   "keywords": "game bắn súng, game sinh tồn, game vũ trụ, game bắn quái, game online miễn phí",
-  "genre_en": "Shooter, Survival"
+  "genre_en": "Shooter, Survival",
+  "tags": [
+   "Bắn súng",
+   "Hành động"
+  ],
+  "added": "2026-11-12"
  }
 ]
