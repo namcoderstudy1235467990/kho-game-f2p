@@ -61,30 +61,32 @@
   "slug": "hiep-si-ham-nguc",
   "title": "Hiệp Sĩ Hầm Ngục",
   "genre": "3D · Hành động nhập vai",
-  "desc": "Chọn Hiệp Sĩ, Chiến Binh hoặc Pháp Sư, chém quái xương qua 10 căn phòng, lên cấp chọn sức mạnh mới và hạ gục Vua Xương.",
+  "desc": "Chọn Hiệp Sĩ, Chiến Binh, Pháp Sư hoặc Sát Thủ, chém quái xương qua 10 căn phòng, mua đồ ở thương nhân, hạ gục Vua Xương rồi xuống Tầng Vô Tận.",
   "url": "games/hiep-si-ham-nguc/",
   "cover": "games/hiep-si-ham-nguc/cover.png",
-  "controls": "WASD chạy · J/chuột trái đánh · Space lăn né · L/chuột phải tuyệt kỹ · Có nút cảm ứng",
+  "controls": "WASD chạy · J/chuột trái đánh · Space lăn né · L/chuột phải tuyệt kỹ · F thương nhân · Có nút cảm ứng",
   "credit": "Mô hình 3D: KayKit – Kay Lousberg (CC0); âm thanh: Kenney (CC0) — xem games/hiep-si-ham-nguc/credits.html",
-  "about": "Hiệp Sĩ Hầm Ngục là game hành động nhập vai 3D chơi miễn phí trên trình duyệt. Chọn một trong ba người hùng (Hiệp Sĩ, Chiến Binh, Pháp Sư), chiến đấu với đội quân xương khô qua 10 căn phòng hầm ngục, đánh combo, lăn né và dùng tuyệt kỹ. Hạ quái để nhận kinh nghiệm, lên cấp và chọn sức mạnh mới như hút máu, chí mạng, tốc đánh. Đánh bại Đội Trưởng Xương và Vua Xương để chiến thắng. Tiến độ được tự lưu.",
+  "about": "Hiệp Sĩ Hầm Ngục là game hành động nhập vai 3D chơi miễn phí trên trình duyệt. Chọn một trong bốn người hùng (Hiệp Sĩ, Chiến Binh, Pháp Sư, Sát Thủ), chiến đấu với đội quân xương khô qua 10 căn phòng hầm ngục: lính xương, Sát Thủ Xương lao nhanh, Xạ Thủ Xương bắn nỏ, quái tinh anh và bẫy gai. Đánh combo, lăn né và dùng tuyệt kỹ, hạ quái để nhận kinh nghiệm và vàng, lên cấp chọn sức mạnh mới như hút máu, chí mạng, tốc đánh. Sau mỗi phòng sạch quái, Thương Nhân Bí Ẩn xuất hiện để bạn mua đồ. Đánh bại Đội Trưởng Xương và Vua Xương để chiến thắng, rồi xuống Tầng Vô Tận với các phòng sinh ngẫu nhiên. Tiến độ được tự lưu.",
   "keywords": "game 3d đánh quái, game nhập vai 3d, game hành động 3d, game lên cấp, game chặt chém, game online miễn phí",
   "genre_en": "Action RPG",
   "highlights": [
-   "Ba người hùng để chọn: Hiệp Sĩ, Chiến Binh, Pháp Sư",
-   "10 căn phòng hầm ngục đầy quái xương khô",
+   "Bốn người hùng để chọn: Hiệp Sĩ, Chiến Binh, Pháp Sư, Sát Thủ",
+   "10 căn phòng hầm ngục với Sát Thủ Xương, Xạ Thủ Xương, quái tinh anh và bẫy gai",
    "Đánh combo, lăn né và dùng tuyệt kỹ",
    "Lên cấp và chọn sức mạnh mới như hút máu, chí mạng, tốc đánh",
-   "Trùm: Đội Trưởng Xương và Vua Xương",
+   "Thương Nhân Bí Ẩn bán đồ sau mỗi phòng sạch quái",
+   "Trùm: Đội Trưởng Xương và Vua Xương, thắng rồi thì xuống Tầng Vô Tận",
    "Có nút cảm ứng cho điện thoại, tiến độ được tự lưu"
   ],
-  "howto": "Dùng WASD để chạy, J hoặc chuột trái để đánh, Space để lăn né và L hoặc chuột phải để dùng tuyệt kỹ. Trên điện thoại có sẵn nút bấm cảm ứng. Hạ quái để lấy kinh nghiệm, mỗi lần lên cấp hãy chọn một sức mạnh hợp với lối đánh của bạn.",
+  "howto": "Dùng WASD để chạy, J hoặc chuột trái để đánh, Space để lăn né và L hoặc chuột phải để dùng tuyệt kỹ. Trên điện thoại có sẵn nút bấm cảm ứng. Hạ quái để lấy kinh nghiệm và vàng, mỗi lần lên cấp hãy chọn một sức mạnh hợp với lối đánh của bạn. Khi phòng sạch quái, bấm F để mua đồ ở Thương Nhân trước khi đi tiếp.",
   "who": "Hợp với người thích game chặt chém, đánh quái lên cấp kiểu hầm ngục.",
   "tags": [
    "3D",
    "Nhập vai",
    "Hành động"
   ],
-  "added": "2026-11-13"
+  "added": "2026-11-13",
+  "updated": "2026-12-11"
  },
  {
   "slug": "robot-nhay-may",
