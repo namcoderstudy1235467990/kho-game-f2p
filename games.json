@@ -63,32 +63,30 @@
   "slug": "hiep-si-ham-nguc",
   "title": "Hiệp Sĩ Hầm Ngục",
   "genre": "3D · Hành động nhập vai",
-  "desc": "Chọn Hiệp Sĩ, Chiến Binh, Pháp Sư hoặc Sát Thủ, chém quái xương qua 10 căn phòng, mua đồ ở thương nhân, hạ gục Vua Xương rồi xuống Tầng Vô Tận.",
+  "desc": "Chọn Hiệp Sĩ, Chiến Binh hoặc Pháp Sư, chém quái xương qua 10 căn phòng, lên cấp chọn sức mạnh mới và hạ gục Vua Xương.",
   "url": "games/hiep-si-ham-nguc/",
   "cover": "games/hiep-si-ham-nguc/cover.png",
-  "controls": "WASD chạy · J/chuột trái đánh · Space lăn né · L/chuột phải tuyệt kỹ · F thương nhân · Có nút cảm ứng",
+  "controls": "WASD chạy · J/chuột trái đánh · Space lăn né · L/chuột phải tuyệt kỹ · Có nút cảm ứng",
   "credit": "Mô hình 3D: KayKit – Kay Lousberg (CC0); âm thanh: Kenney (CC0) — xem games/hiep-si-ham-nguc/credits.html",
-  "about": "Hiệp Sĩ Hầm Ngục là game hành động nhập vai 3D chơi miễn phí trên trình duyệt. Chọn một trong bốn người hùng (Hiệp Sĩ, Chiến Binh, Pháp Sư, Sát Thủ), chiến đấu với đội quân xương khô qua 10 căn phòng hầm ngục: lính xương, Sát Thủ Xương lao nhanh, Xạ Thủ Xương bắn nỏ, quái tinh anh và bẫy gai. Đánh combo, lăn né và dùng tuyệt kỹ, hạ quái để nhận kinh nghiệm và vàng, lên cấp chọn sức mạnh mới như hút máu, chí mạng, tốc đánh. Sau mỗi phòng sạch quái, Thương Nhân Bí Ẩn xuất hiện để bạn mua đồ. Đánh bại Đội Trưởng Xương và Vua Xương để chiến thắng, rồi xuống Tầng Vô Tận với các phòng sinh ngẫu nhiên. Tiến độ được tự lưu.",
+  "about": "Hiệp Sĩ Hầm Ngục là game hành động nhập vai 3D chơi miễn phí trên trình duyệt. Chọn một trong ba người hùng (Hiệp Sĩ, Chiến Binh, Pháp Sư), chiến đấu với đội quân xương khô qua 10 căn phòng hầm ngục, đánh combo, lăn né và dùng tuyệt kỹ. Hạ quái để nhận kinh nghiệm, lên cấp và chọn sức mạnh mới như hút máu, chí mạng, tốc đánh. Đánh bại Đội Trưởng Xương và Vua Xương để chiến thắng. Tiến độ được tự lưu.",
   "keywords": "game 3d đánh quái, game nhập vai 3d, game hành động 3d, game lên cấp, game chặt chém, game online miễn phí",
   "genre_en": "Action RPG",
   "highlights": [
-   "Bốn người hùng để chọn: Hiệp Sĩ, Chiến Binh, Pháp Sư, Sát Thủ",
-   "10 căn phòng hầm ngục với Sát Thủ Xương, Xạ Thủ Xương, quái tinh anh và bẫy gai",
+   "Ba người hùng để chọn: Hiệp Sĩ, Chiến Binh, Pháp Sư",
+   "10 căn phòng hầm ngục đầy quái xương khô",
    "Đánh combo, lăn né và dùng tuyệt kỹ",
    "Lên cấp và chọn sức mạnh mới như hút máu, chí mạng, tốc đánh",
-   "Thương Nhân Bí Ẩn bán đồ sau mỗi phòng sạch quái",
-   "Trùm: Đội Trưởng Xương và Vua Xương, thắng rồi thì xuống Tầng Vô Tận",
+   "Trùm: Đội Trưởng Xương và Vua Xương",
    "Có nút cảm ứng cho điện thoại, tiến độ được tự lưu"
   ],
-  "howto": "Dùng WASD để chạy, J hoặc chuột trái để đánh, Space để lăn né và L hoặc chuột phải để dùng tuyệt kỹ. Trên điện thoại có sẵn nút bấm cảm ứng. Hạ quái để lấy kinh nghiệm và vàng, mỗi lần lên cấp hãy chọn một sức mạnh hợp với lối đánh của bạn. Khi phòng sạch quái, bấm F để mua đồ ở Thương Nhân trước khi đi tiếp.",
+  "howto": "Dùng WASD để chạy, J hoặc chuột trái để đánh, Space để lăn né và L hoặc chuột phải để dùng tuyệt kỹ. Trên điện thoại có sẵn nút bấm cảm ứng. Hạ quái để lấy kinh nghiệm, mỗi lần lên cấp hãy chọn một sức mạnh hợp với lối đánh của bạn.",
   "who": "Hợp với người thích game chặt chém, đánh quái lên cấp kiểu hầm ngục.",
   "tags": [
    "3D",
    "Nhập vai",
    "Hành động"
   ],
-  "added": "2026-11-13",
-  "updated": "2026-12-11"
+  "added": "2026-11-13"
  },
  {
   "slug": "robot-nhay-may",
@@ -123,26 +121,23 @@
   "slug": "ngon-den-rung-suong",
   "title": "Ngọn Đèn Rừng Sương",
   "genre": "Nhập vai · Phiêu lưu",
-  "desc": "Lam rời Làng Đom Đóm đi tìm ba mảnh Tàn Lửa và người thầy mất tích. Chiến đấu, học chiêu lửa, rèn đồ và đối đầu Cóc Chúa trong Đền Sương.",
+  "desc": "Lam rời Làng Đom Đóm đi tìm ba mảnh Tàn Lửa và người thầy mất tích. Chiến đấu, lên cấp và đối đầu Cóc Chúa trong Đền Sương.",
   "url": "games/ngon-den-rung-suong/",
   "cover": "games/ngon-den-rung-suong/cover.png",
-  "controls": "WASD di chuyển · J / chuột trái đánh · Shift lướt · E nói chuyện · L/1, I/2 chiêu lửa · Q thuốc · Esc tạm dừng",
+  "controls": "WASD di chuyển · J / chuột trái đánh · Shift lướt · E nói chuyện",
   "credit": "Đồ họa: Ninja Adventure Asset Pack — Pixel-boy & AAA (CC0)",
-  "about": "Ngọn Đèn Rừng Sương là game nhập vai hành động phiêu lưu có cốt truyện, chơi miễn phí ngay trên trình duyệt. Bạn vào vai Lam, rời Làng Đom Đóm băng qua Rừng Thì Thầm và Phế Tích Nguyệt Thạch để tìm ba mảnh Tàn Lửa, học hai chiêu Vòng Lửa Xanh và Hỏa Cầu Cam, lên cấp và đánh bại các trùm. Quái rơi Đom Đóm để bạn mua thuốc, mài kiếm và may giáp ở lò rèn của chú Khang. Bạn có thể giúp Bé Mì tìm Hoa Nguyệt Quang, rồi thử sức trong Hang Đom Đóm với từng đợt quái. Game có 3 mức độ khó, nhạc nền theo từng vùng, đồ họa pixel với ánh sáng đèn đuốc và sương mù, tự lưu tiến độ và chơi được cả trên điện thoại.",
+  "about": "Ngọn Đèn Rừng Sương là game nhập vai hành động phiêu lưu có cốt truyện, chơi miễn phí ngay trên trình duyệt. Bạn vào vai Lam, rời Làng Đom Đóm băng qua Rừng Thì Thầm và Phế Tích Nguyệt Thạch để tìm ba mảnh Tàn Lửa, lên cấp, rèn kiếm và đánh bại các trùm. Game có đồ họa pixel, ánh sáng đèn đuốc, sương mù và chơi được cả trên điện thoại.",
   "keywords": "game nhập vai, game phiêu lưu, game hành động, game pixel, game RPG online",
   "genre_en": "Action RPG",
   "highlights": [
    "Cốt truyện phiêu lưu: Lam đi tìm ba mảnh Tàn Lửa và người thầy mất tích",
    "Hành trình qua Làng Đom Đóm, Rừng Thì Thầm, Phế Tích Nguyệt Thạch",
-   "Hai chiêu lửa: Vòng Lửa Xanh và Hỏa Cầu Cam",
-   "Lò rèn của chú Khang: dùng Đom Đóm mua thuốc, mài kiếm, may giáp",
-   "Nhiệm vụ phụ hái Hoa Nguyệt Quang cho Bé Mì",
-   "Hang Đom Đóm: đánh từng đợt quái để lập kỷ lục",
+   "Chiến đấu, lên cấp, rèn kiếm và đánh bại các trùm",
    "Đối đầu Cóc Chúa trong Đền Sương",
-   "3 mức độ khó, nhạc nền theo vùng, tự lưu và nút Tiếp tục",
-   "Đồ họa pixel với ánh sáng đèn đuốc và sương mù, chơi được trên điện thoại"
+   "Đồ họa pixel với ánh sáng đèn đuốc và sương mù",
+   "Chơi được cả trên điện thoại"
   ],
-  "howto": "Dùng WASD để di chuyển, J hoặc chuột trái để đánh, Shift để lướt và E để nói chuyện với dân làng. Khi học được chiêu lửa, bấm L hoặc 1 cho Vòng Lửa Xanh, I hoặc 2 cho Hỏa Cầu Cam, Q để uống thuốc, Esc để tạm dừng. Hãy trò chuyện với mọi người để biết bước tiếp theo, và nhớ ghé lò rèn của chú Khang khi có Đom Đóm. Game tự lưu, lần sau chỉ cần bấm Tiếp tục.",
+  "howto": "Dùng WASD để di chuyển, J hoặc chuột trái để đánh, Shift để lướt và E để nói chuyện với dân làng. Hãy trò chuyện với mọi người để biết bước tiếp theo của hành trình.",
   "who": "Hợp với người thích game nhập vai pixel có cốt truyện và khám phá.",
   "tags": [
    "Nhập vai",
@@ -150,8 +145,7 @@
    "Hành động",
    "Pixel"
   ],
-  "added": "2026-11-12",
-  "updated": "2026-12-11"
+  "added": "2026-11-12"
  },
  {
   "slug": "linh-thu-ky",
