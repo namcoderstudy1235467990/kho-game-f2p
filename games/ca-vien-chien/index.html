@@ -65,9 +65,29 @@ h1{margin:0;font-family:"Trebuchet MS",sans-serif;font-size:clamp(34px,6vw,54px)
 .it button{pointer-events:auto;border:none;border-radius:9px;background:#f2a531;color:#4a1d05;font-weight:900;padding:6px 10px;cursor:pointer;font-family:inherit}
 .it button:disabled{background:#776a62;color:#ccc;cursor:not-allowed}
 .stars{font-size:30px;color:#ffd34d;letter-spacing:4px}
+.bub .tag{display:block;font-size:11px;font-weight:900;border-radius:6px;padding:0 5px;margin:-2px auto 3px;width:max-content}
+.bub.voi{border-color:#ff8a3d}.bub.voi .tag{background:#ff8a3d;color:#fff}
+.bub.sop{border-color:#b77cff;background:#fff8e0}.bub.sop .tag{background:#8a4dff;color:#fff}
+.bub.sop.ready,.bub.voi.ready{border-color:#ffd34d}
+.chip.ch{border-color:#9fe8a8}.chip.ch.done{background:rgba(40,110,50,.85)}
+.chip.rush{border-color:#ff8a3d;background:rgba(120,40,10,.85);animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.bar{position:fixed;left:50%;transform:translateX(-50%);bottom:max(6px,env(safe-area-inset-bottom));display:none;gap:5px;flex-wrap:wrap;justify-content:center;max-width:98vw;z-index:4}
+.playing .bar{display:flex}
+.playing .hint{bottom:calc(max(6px,env(safe-area-inset-bottom)) + 64px)}
+.bar .g{display:flex;gap:4px;background:rgba(30,16,36,.78);border:1px solid rgba(255,207,107,.55);border-radius:12px;padding:4px}
+.ab{pointer-events:auto;position:relative;min-width:46px;height:48px;border-radius:10px;border:2px solid #ffcf6b;background:#5a2d4a;color:#fff;font-weight:800;font-size:21px;line-height:1;cursor:pointer;padding:2px 5px;font-family:inherit}
+.ab small{display:block;font-size:9.5px;font-weight:700;margin-top:2px;opacity:.9;white-space:nowrap}
+.ab kbd{position:absolute;top:1px;right:3px;font-size:9px;opacity:.6;font-family:inherit}
+.ab.go{background:#2f7d3d;border-color:#9fe8a8}.ab.tr{background:#6a2a2a;border-color:#ff9b8a}
+.ab.hot{box-shadow:0 0 0 3px #ffd34d}
+.ab:active{transform:scale(.94)}
+.it.lock{opacity:.55}
+.menuStats{font-size:13.5px;color:#fbe6d0;margin-top:10px;line-height:1.6}
+@media (hover:none){.ab kbd{display:none}}
 #loading{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;background:#1b1220;z-index:20;font-weight:800;font-size:19px;color:#ffd34d}
 #loading .bb{width:240px;height:12px;border-radius:6px;background:rgba(255,255,255,.15);margin-top:12px;overflow:hidden}#loading .bb i{display:block;height:100%;width:0;background:#ffd34d}
-@media (max-width:640px){#sMenu{background:linear-gradient(180deg,rgba(20,8,24,0) 30%,rgba(20,8,24,.88) 52%);align-items:center;justify-content:flex-end}.chip{font-size:13px;padding:4px 10px}.goal{width:80px}.shop{grid-template-columns:1fr}.bub{font-size:12px;min-width:80px;padding:4px 7px}}
+@media (max-width:640px){#sMenu{background:linear-gradient(180deg,rgba(20,8,24,0) 30%,rgba(20,8,24,.88) 52%);align-items:center;justify-content:flex-end}.chip{font-size:13px;padding:4px 10px}.goal{width:80px}.shop{grid-template-columns:1fr}.bub{font-size:12px;min-width:80px;padding:4px 7px}.ab{min-width:38px;height:44px;font-size:18px;padding:2px 3px}.ab small{font-size:8.5px}.bar{gap:3px}.bar .g{padding:3px;gap:3px}.playing .hint{bottom:calc(max(6px,env(safe-area-inset-bottom)) + 108px);font-size:12px;padding:5px 10px}.ib{width:36px;height:36px;font-size:15px}}
 </style>
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js","three/addons/":"./lib/addons/"}}</script>
 </head>
@@ -81,16 +101,21 @@ h1{margin:0;font-family:"Trebuchet MS",sans-serif;font-size:clamp(34px,6vw,54px)
   <div class="chip">⏱ <span id="hTime">2:30</span></div>
   <div class="chip">💰 <span id="hMoney">0</span>đ <small>/ mục tiêu <span id="hGoal">0</span>đ</small><span class="goal"><i id="hGoalBar"></i></span></div>
   <div class="chip">⭐ <span id="hRep">3.0</span></div>
+  <div class="chip ch" id="hCh" style="display:none"></div>
+  <div class="chip rush" id="hRush" style="display:none">🔔 Giờ cao điểm!</div>
   <div class="sp"></div>
-  <button class="ib" id="bPause">II</button>
+  <button class="ib" id="bMute" title="Bật/tắt âm thanh (M)">🔊</button>
+  <button class="ib" id="bPause" title="Tạm dừng (P)">II</button>
 </div>
 <div class="hint" id="hint"></div>
+<div class="bar" id="bar"></div>
 <div class="toast" id="toast"></div>
 
 <div class="screen on" id="sMenu"><div class="panel">
   <h1>Xe Cá Viên<br>Chiên Cô Ba</h1>
   <p class="sub">Một góc phố Sài Gòn lúc chiều tà, chiếc xe cá viên chiên thơm phức đang chờ khách. Chiên thật vàng, rưới đúng tương, giao thật nhanh để kiếm tiền và mở rộng xe hàng!</p>
   <div id="menuBtns"></div>
+  <div class="menuStats" id="menuStats"></div>
   <div class="help" id="helpText"></div>
   <div class="credit">Người 3D: Microsoft Rocketbox (MIT) · Đồ ăn &amp; phố: Kenney (CC0) · <a href="credits.html" target="_blank">Nguồn</a> · <a href="/">← Kho Game F2P</a></div>
 </div></div>
@@ -112,16 +137,17 @@ renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.A
 const scene = new THREE.Scene();
 scene.fog = new THREE.Fog(0x8a6a8a, 30, 75);
 const camera = new THREE.PerspectiveCamera(50, 1, 0.05, 200);
-scene.add(new THREE.HemisphereLight(0xffd9c0, 0x403040, 1.05));
+const hemi = new THREE.HemisphereLight(0xffd9c0, 0x403040, 1.05); scene.add(hemi);
 const sun = new THREE.DirectionalLight(0xffb070, 2.2);
 sun.position.set(-14, 9, 14); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
 Object.assign(sun.shadow.camera, { left: -14, right: 14, top: 12, bottom: -6, near: 1, far: 60 }); sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.02;
 scene.add(sun, sun.target); sun.target.position.set(0, 0, 3);
+let skyMat;
 { const g = new THREE.SphereGeometry(150, 32, 16), p = g.attributes.position, col = [];
   const top = new THREE.Color(0x3c3a78), mid = new THREE.Color(0xd9708a), hor = new THREE.Color(0xffc27a);
   for (let i = 0; i < p.count; i++) { const t = Math.max(0, p.getY(i) / 150); const c = t < 0.25 ? hor.clone().lerp(mid, t / 0.25) : mid.clone().lerp(top, Math.min(1, (t - 0.25) / 0.6)); col.push(c.r, c.g, c.b); }
   g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
-  scene.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, fog: false, depthWrite: false }))); }
+  skyMat = new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, fog: false, depthWrite: false }); scene.add(new THREE.Mesh(g, skyMat)); }
 let narrow = false;
 function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; narrow = w < h; camera.fov = narrow ? 72 : 50; camera.updateProjectionMatrix(); }
 addEventListener('resize', resize); resize();
@@ -136,7 +162,9 @@ const PROPS = {
   'furniture/kitchenBar': 0, 'furniture/kitchenBarEnd': 0, 'furniture/trashcan': 0, 'furniture/stoolBar': 0, 'furniture/pottedPlant': 0,
   'urban/wall-a': 0, 'urban/wall-a-window': 0, 'urban/wall-a-flat-window': 0, 'urban/wall-a-door': 0, 'urban/wall-a-roof': 0, 'urban/wall-a-painted': 0, 'urban/wall-b': 0, 'urban/wall-b-window': 0, 'urban/wall-b-door': 0, 'urban/wall-b-roof': 0, 'urban/wall-a-garage': 0,
   'urban/road-asphalt-straight': 0, 'urban/road-asphalt-pavement': 0, 'urban/detail-light-single': 0, 'urban/detail-light-double': 0, 'urban/tree-park-large': 0, 'urban/tree-large': 0, 'urban/detail-bench': 0, 'urban/detail-dumpster-closed': 0, 'urban/detail-awning-wide': 0,
-  'car/sedan': 0, 'car/taxi': 0, 'car/van': 0, 'car/hatchback-sports': 0, 'car/delivery': 0, 'city/detail-parasol-a': 0
+  'car/sedan': 0, 'car/taxi': 0, 'car/van': 0, 'car/hatchback-sports': 0, 'car/delivery': 0, 'city/detail-parasol-a': 0,
+  'food/dim-sum': 0, 'food/fries': 0, 'food/egg': 0, 'food/soda-glass': 0, 'food/soda-can': 0, 'food/frappe': 0,
+  'furniture/kitchenFridgeSmall': 0, 'holiday/lantern-hanging': 0, 'holiday/lights-colored': 0
 };
 const PEOPLE = ['f01', 'f02', 'f03', 'f05', 'f08', 'f13', 'f14', 'f17', 'fp1', 'm08', 'm09', 'm10', 'm11', 'm14', 'm16', 'm17', 'm18', 'sm04'];
 const SOUNDS = ['coin', 'ui', 'levelup', 'potion', 'quest', 'place', 'trash', 'angry'];
@@ -159,20 +187,23 @@ const SIZES = {};
 function fit(key, size, axis = 'max') { const o = G[key].clone(true); if (!SIZES[key]) { const b = new THREE.Box3().setFromObject(G[key]); SIZES[key] = b.getSize(new THREE.Vector3()); } const s = SIZES[key]; const d = axis === 'y' ? s.y : axis === 'x' ? s.x : Math.max(s.x, s.y, s.z); o.scale.multiplyScalar(size / d); return o; }
 
 // ================= ÂM THANH =================
-let actx = null; const sbuf = {}, sraw = {}; let sizzleGain = null, ambGain = null;
+let actx = null; const sbuf = {}, sraw = {}; let sizzleGain = null, ambGain = null, master = null;
+let muted = false; try { muted = localStorage.getItem('xecavienchien_mute') === '1'; } catch (e) {}
 function initAudio() {
-  if (actx) return;
+  if (actx) { if (actx.state === 'suspended') actx.resume(); return; }
   try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; }
+  master = actx.createGain(); master.gain.value = muted ? 0 : 1; master.connect(actx.destination);
   for (const k in sraw) actx.decodeAudioData(sraw[k].slice(0), b => sbuf[k] = b, () => {});
   // tiếng xèo xèo của chảo dầu: tiếng ồn lọc
   const len = actx.sampleRate * 2, buf = actx.createBuffer(1, len, actx.sampleRate), d = buf.getChannelData(0);
   for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (0.5 + 0.5 * Math.random() * (Math.random() < 0.02 ? 3 : 1));
   const src = actx.createBufferSource(); src.buffer = buf; src.loop = true;
   const hp = actx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 2500;
-  sizzleGain = actx.createGain(); sizzleGain.gain.value = 0; src.connect(hp).connect(sizzleGain).connect(actx.destination); src.start();
-  fetch('sounds/ambience.mp3').then(r => r.arrayBuffer()).then(b => actx.decodeAudioData(b)).then(buf => { const s = actx.createBufferSource(); s.buffer = buf; s.loop = true; ambGain = actx.createGain(); ambGain.gain.value = 0.25; s.connect(ambGain).connect(actx.destination); s.start(); }).catch(() => {});
+  sizzleGain = actx.createGain(); sizzleGain.gain.value = 0; src.connect(hp).connect(sizzleGain).connect(master); src.start();
+  fetch('sounds/ambience.mp3').then(r => r.arrayBuffer()).then(b => actx.decodeAudioData(b)).then(buf => { const s = actx.createBufferSource(); s.buffer = buf; s.loop = true; ambGain = actx.createGain(); ambGain.gain.value = 0.25; s.connect(ambGain).connect(master); s.start(); }).catch(() => {});
 }
-function sfx(n, vol = 0.6, rate = 1) { if (!actx || !sbuf[n]) return; const s = actx.createBufferSource(); s.buffer = sbuf[n]; s.playbackRate.value = rate * (0.95 + Math.random() * 0.1); const g = actx.createGain(); g.gain.value = vol; s.connect(g).connect(actx.destination); s.start(); }
+function sfx(n, vol = 0.6, rate = 1) { if (!actx || !sbuf[n] || muted) return; const s = actx.createBufferSource(); s.buffer = sbuf[n]; s.playbackRate.value = rate * (0.95 + Math.random() * 0.1); const g = actx.createGain(); g.gain.value = vol; s.connect(g).connect(master); s.start(); }
+function setMute(m) { muted = m; try { localStorage.setItem('xecavienchien_mute', m ? '1' : '0'); } catch (e) {} if (master) master.gain.value = m ? 0 : 1; const b = document.getElementById('bMute'); if (b) b.textContent = m ? '🔇' : '🔊'; }
 addEventListener('pointerdown', initAudio); addEventListener('keydown', initAudio);
 
 // ================= NGƯỜI =================
@@ -234,106 +265,206 @@ function buildStreet() {
 const clickables = []; // {obj, kind, data}
 const cart = {};
 const FOOD = {
-  cavien: { name: 'Cá viên', em: '🍢', key: 'food/skewer', raw: [2.3, 2.15, 1.85], done: [1.75, 1.2, 0.5], burnt: [0.32, 0.22, 0.15], cook: 4.2, price: 10000, day: 1 },
-  bovien: { name: 'Bò viên', em: '🍖', key: 'food/skewer', raw: [1.7, 1.25, 1.15], done: [0.95, 0.62, 0.4], burnt: [0.25, 0.15, 0.1], cook: 5.2, price: 12000, day: 2 },
-  xucxich: { name: 'Xúc xích', em: '🌭', key: 'food/corn-dog', raw: [1.9, 1.35, 1.25], done: [1.35, 0.75, 0.42], burnt: [0.3, 0.17, 0.12], cook: 6.0, price: 15000, day: 3 },
-  raucu: { name: 'Xiên rau củ', em: '🥕', key: 'food/skewer-vegetables', raw: [1, 1, 1], done: [1.1, 0.9, 0.62], burnt: [0.3, 0.24, 0.2], cook: 3.6, price: 8000, day: 4 }
+  cavien: { name: 'Cá viên', em: '🍢', key: 'food/skewer', size: 0.24, raw: [2.3, 2.15, 1.85], done: [1.75, 1.2, 0.5], burnt: [0.32, 0.22, 0.15], cook: 4.2, price: 10000, day: 1 },
+  bovien: { name: 'Bò viên', em: '🍖', key: 'food/skewer', size: 0.24, raw: [1.7, 1.25, 1.15], done: [0.95, 0.62, 0.4], burnt: [0.25, 0.15, 0.1], cook: 5.2, price: 12000, day: 2 },
+  xucxich: { name: 'Xúc xích', em: '🌭', key: 'food/corn-dog', size: 0.26, raw: [1.9, 1.35, 1.25], done: [1.35, 0.75, 0.42], burnt: [0.3, 0.17, 0.12], cook: 6.0, price: 15000, day: 3 },
+  raucu: { name: 'Xiên rau củ', em: '🥕', key: 'food/skewer-vegetables', size: 0.24, raw: [1, 1, 1], done: [1.1, 0.9, 0.62], burnt: [0.3, 0.24, 0.2], cook: 3.6, price: 8000, day: 4 },
+  hacao: { name: 'Há cảo chiên', em: '🥟', key: 'food/dim-sum', size: 0.15, raw: [1.05, 1.05, 1.02], done: [1.05, 0.78, 0.42], burnt: [0.32, 0.22, 0.14], cook: 4.8, price: 14000, day: 5 },
+  khoaitay: { name: 'Khoai tây chiên', em: '🍟', key: 'food/fries', size: 0.17, raw: [1.05, 1.05, 0.85], done: [1.05, 0.86, 0.5], burnt: [0.36, 0.25, 0.15], cook: 4.0, price: 13000, day: 6 },
+  trungcut: { name: 'Trứng cút chiên', em: '🥚', key: 'food/egg', size: 0.11, raw: [1.05, 1.05, 1.05], done: [1.05, 0.8, 0.5], burnt: [0.32, 0.22, 0.15], cook: 3.2, price: 9000, day: 7 }
 };
-const SAUCE = { ot: { name: 'Tương ớt', em: '🌶️' }, den: { name: 'Tương đen', em: '🫘' } };
+const SAUCE = { ot: { name: 'Tương ớt', em: '🌶️', day: 1, col: 0xb8200f }, den: { name: 'Tương đen', em: '🫘', day: 2, col: 0x2a1408 }, phomai: { name: 'Sốt phô mai', em: '🧀', day: 6, col: 0xf2c230 } };
+const DRINK = {
+  tratac: { name: 'Trà tắc', em: '🍹', key: 'food/soda-glass', size: 0.2, price: 10000, lv: 1 },
+  nuocngot: { name: 'Nước ngọt', em: '🥫', key: 'food/soda-can', size: 0.16, price: 12000, lv: 1 },
+  trasua: { name: 'Trà sữa', em: '🧋', key: 'food/frappe', size: 0.22, price: 18000, lv: 2 }
+};
 function tintObj(o, hex, k = 1) { o.traverse(m => { if (m.isMesh) { if (!m.userData.base) { m.material = m.material.clone(); m.userData.base = m.material.color.clone(); } m.material.color.copy(m.userData.base).lerp(new THREE.Color(hex), k); } }); }
 function mulObj(o, rgb) { o.traverse(m => { if (m.isMesh) { if (!m.userData.base) { m.material = m.material.clone(); m.userData.base = m.material.color.clone(); } m.material.color.setRGB(m.userData.base.r * rgb[0], m.userData.base.g * rgb[1], m.userData.base.b * rgb[2]); } }); }
-function makeFood(type) { const F = FOOD[type]; const o = fit(F.key, type === 'xucxich' ? 0.26 : 0.24, 'max'); mulObj(o, F.raw); o.traverse(m => { if (m.isMesh) m.castShadow = true; }); return o; }
+function makeFood(type) { const F = FOOD[type]; const o = fit(F.key, F.size, 'max'); mulObj(o, F.raw); o.traverse(m => { if (m.isMesh) m.castShadow = true; }); return o; }
+function makeDrink(type) { const D = DRINK[type]; return fit(D.key, D.size, 'y'); }
 function buildCart() {
   const C = new THREE.Group(); C.position.set(0, 0, 0); world.add(C); cart.g = C;
-  // thân quầy: 3 module bếp
+  // thân quầy: 5 module bếp (2 module ngoài cùng để đặt món mới và đồ uống)
   const W = 0.62;
-  for (let i = -1; i <= 1; i++) { const b = fit('furniture/kitchenBar', 0.92, 'y'); b.position.set(i * W - W / 2, 0, 0.32); C.add(b); }
+  for (let i = -2; i <= 2; i++) { const b = fit('furniture/kitchenBar', 0.92, 'y'); b.position.set(i * W - W / 2, 0, 0.32); C.add(b); }
   const top = 0.92; cart.top = top;
   // ô dù xanh
   const um = fit('city/detail-parasol-a', 2.6, 'y'); um.position.set(-2.05, 0, -0.85); C.add(um);
   // đèn bóng vàng trên xe
   const bulb = new THREE.PointLight(0xffc06a, 6, 7, 1.8); bulb.position.set(0, 2.1, 0.1); C.add(bulb); cart.bulb = bulb;
-  // khay đồ sống (bên trái)
+  // khay đồ sống (bên trái màn hình), vị trí xếp lại theo số món đã mở
   cart.trays = [];
-  const types = Object.keys(FOOD);
-  types.forEach((t, i) => {
-    const plate = fit('food/plate', 0.3, 'max'); plate.position.set(0.78 - (i % 2) * 0.3, top + 0.005, 0.02 + Math.floor(i / 2) * 0.3); C.add(plate);
-    const pile = new THREE.Group(); pile.position.copy(plate.position); C.add(pile);
+  for (const t of Object.keys(FOOD)) {
+    const plate = fit('food/plate', 0.3, 'max'); C.add(plate);
+    const pile = new THREE.Group(); C.add(pile);
     for (let k = 0; k < 3; k++) { const f = makeFood(t); f.position.set(0, 0.02 + k * 0.035, (k - 1) * 0.04); f.rotation.y = 0.3 * (k - 1); pile.add(f); }
     cart.trays.push({ type: t, plate, pile }); clickables.push({ obj: pile, kind: 'tray', data: t }); clickables.push({ obj: plate, kind: 'tray', data: t });
-  });
+  }
   // nồi dầu (giữa)
   const pot = fit('food/pot', 0.46, 'max'); pot.position.set(0.0, top, 0.12); C.add(pot); cart.pot = pot;
   const oil = new THREE.Mesh(new THREE.CircleGeometry(0.18, 32), new THREE.MeshStandardMaterial({ color: 0xc9861c, roughness: 0.15, metalness: 0.2, emissive: 0x3a1c00 }));
   oil.rotation.x = -Math.PI / 2; oil.position.set(0, top + 0.15, 0.12); C.add(oil); cart.oil = oil;
   clickables.push({ obj: pot, kind: 'pot' });
-  // ly giấy phục vụ (phải)
+  // ly giấy phục vụ
   const cup = fit('food/cup', 0.2, 'y'); cup.position.set(-0.5, top, 0.1); C.add(cup); cart.cup = cup; clickables.push({ obj: cup, kind: 'cup' });
-  cart.cupItems = [];
+  cart.cupItems = []; cart.cupSauce = new Set(); cart.cupDrink = null;
   // tương
   const k1 = fit('food/bottle-ketchup', 0.26, 'y'); k1.position.set(-0.78, top, -0.02); C.add(k1);
   const k2 = fit('food/bottle-musterd', 0.26, 'y'); k2.position.set(-0.84, top, 0.24); tintObj(k2, 0x3a2216, 0.85); C.add(k2);
-  cart.sauceObjs = { ot: k1, den: k2 };
-  clickables.push({ obj: k1, kind: 'sauce', data: 'ot' }); clickables.push({ obj: k2, kind: 'sauce', data: 'den' });
+  const k3 = fit('food/bottle-musterd', 0.24, 'y'); k3.position.set(-1.04, top, 0.08); tintObj(k3, 0xffd23a, 0.35); C.add(k3);
+  cart.sauceObjs = { ot: k1, den: k2, phomai: k3 };
+  for (const s in cart.sauceObjs) clickables.push({ obj: cart.sauceObjs[s], kind: 'sauce', data: s });
+  // tủ nước + đồ uống (mở bằng nâng cấp)
+  const fr = fit('furniture/kitchenFridgeSmall', 0.85, 'y'); fr.position.set(-1.6, 0, 0.1); fr.rotation.y = Math.PI; C.add(fr); cart.fridge = fr;
+  cart.drinkObjs = {};
+  const dpos = { tratac: [-1.3, -0.04], nuocngot: [-1.3, 0.2], trasua: [-1.48, 0.07] };
+  for (const d in DRINK) { const o = makeDrink(d); o.position.set(dpos[d][0], top, dpos[d][1]); C.add(o); cart.drinkObjs[d] = o; clickables.push({ obj: o, kind: 'drink', data: d }); }
+  // trang trí: đèn lồng (cấp 1) và dây đèn màu (cấp 2)
+  cart.lanterns = [];
+  for (const x of [1.25, -1.2]) { const l = fit('holiday/lantern-hanging', 0.42, 'y'); l.position.set(x, 2.32, 0.55); C.add(l); cart.lanterns.push(l); }
+  const lights = fit('holiday/lights-colored', 3.0, 'x'); lights.position.set(0, 1.92, 0.62); C.add(lights); cart.lightsDeco = lights;
+  cart.decoLight = new THREE.PointLight(0xff9a5a, 0, 5, 1.8); cart.decoLight.position.set(0, 1.9, 0.8); C.add(cart.decoLight);
   // thùng rác
-  const tr = fit('furniture/trashcan', 0.7, 'y'); tr.position.set(-1.3, 0, 0.25); C.add(tr); clickables.push({ obj: tr, kind: 'trash' });
-  const plant = fit('furniture/pottedPlant', 0.9, 'y'); plant.position.set(1.4, 0, 0.0); C.add(plant);
+  const tr = fit('furniture/trashcan', 0.7, 'y'); tr.position.set(-1.95, 0, 0.88); C.add(tr); clickables.push({ obj: tr, kind: 'trash' });
+  const plant = fit('furniture/pottedPlant', 0.9, 'y'); plant.position.set(2.05, 0, 0.0); C.add(plant);
   // ghế cho khách ngồi đợi
-  for (let i = 0; i < 2; i++) { const s = fit('furniture/stoolBar', 0.7, 'y'); s.position.set(2.5 + i * 0.7, 0, 1.6); C.add(s); }
+  for (let i = 0; i < 2; i++) { const s = fit('furniture/stoolBar', 0.7, 'y'); s.position.set(2.6 + i * 0.7, 0, 1.6); C.add(s); }
+}
+// xếp lại đĩa đồ sống, ẩn/hiện đồ theo ngày và nâng cấp
+function layoutCart() {
+  const open = cart.trays.filter(t => FOOD[t.type].day <= save.day); const n = open.length;
+  for (const t of cart.trays) t.plate.visible = t.pile.visible = FOOD[t.type].day <= save.day;
+  open.forEach((t, i) => {
+    let x, z, sc;
+    if (n <= 4) { x = 0.78 - (i % 2) * 0.3; z = 0.02 + Math.floor(i / 2) * 0.3; sc = 1; }
+    else { const cols = Math.ceil(n / 2); const c = i % cols, r = Math.floor(i / cols); x = 0.42 + c * 0.27; z = 0.0 + r * 0.24; sc = 0.87; }
+    t.plate.position.set(x, cart.top + 0.005, z); t.pile.position.copy(t.plate.position);
+    t.plate.scale.copy(t.plate.userData.s0 || (t.plate.userData.s0 = t.plate.scale.clone())).multiplyScalar(sc);
+  });
+  for (const s in SAUCE) cart.sauceObjs[s].visible = SAUCE[s].day <= save.day;
+  for (const d in DRINK) cart.drinkObjs[d].visible = save.up.drink >= DRINK[d].lv;
+  cart.fridge.visible = save.up.drink > 0;
+  for (const l of cart.lanterns) l.visible = save.up.decor >= 1;
+  cart.lightsDeco.visible = save.up.decor >= 2;
 }
 
 // ================= TRẠNG THÁI GAME =================
 let state = 'menu';
 const SAVE_KEY = 'xecavienchien_v1';
 let save = null;
-function defSave() { return { day: 1, money: 0, total: 0, rep: 3, up: { slot: 0, fire: 0, fan: 0, sign: 0 }, best: 0 }; }
-try { save = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null'); } catch (e) {}
+function defSave() { return { day: 1, money: 0, total: 0, rep: 3, up: { slot: 0, fire: 0, fan: 0, sign: 0, queue: 0, oil: 0, drink: 0, decor: 0 }, best: 0, stars: {}, stats: { served: 0, perfect: 0, ch: 0, drinks: 0 } }; }
+function fixSave(s) {
+  if (!s || typeof s !== 'object' || !(s.day >= 1)) return null;
+  const d = defSave();
+  s.up = Object.assign(d.up, s.up || {}); s.stars = s.stars || {}; s.stats = Object.assign(d.stats, s.stats || {});
+  for (const k of ['money', 'total', 'best']) if (typeof s[k] !== 'number' || !isFinite(s[k])) s[k] = 0;
+  if (typeof s.rep !== 'number' || !isFinite(s.rep)) s.rep = 3;
+  return s;
+}
+try { save = fixSave(JSON.parse(localStorage.getItem(SAVE_KEY) || 'null')); } catch (e) {}
 function persist() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {} }
 const UPG = {
-  slot: { name: 'Thêm chỗ chiên', ic: '🍳', d: lv => `Chiên cùng lúc ${3 + lv + 1} xiên`, cost: lv => [40000, 90000, 160000][lv], max: 3 },
-  fire: { name: 'Lửa to hơn', ic: '🔥', d: lv => `Chín nhanh hơn ${(lv + 1) * 20}%`, cost: lv => [50000, 110000, 200000][lv], max: 3 },
-  fan: { name: 'Quạt mát cho khách', ic: '🌀', d: lv => `Khách kiên nhẫn hơn ${(lv + 1) * 20}%`, cost: lv => [45000, 100000][lv], max: 2 },
-  sign: { name: 'Bảng hiệu đèn LED', ic: '💡', d: lv => `Khách đến đông hơn, tip cao hơn`, cost: lv => [70000, 150000][lv], max: 2 }
+  slot: { name: 'Thêm chỗ chiên', ic: '🍳', d: lv => `Chiên cùng lúc ${3 + lv + 1} món`, cost: lv => [80000, 220000, 420000][lv], max: 3 },
+  fire: { name: 'Lửa to hơn', ic: '🔥', d: lv => `Chín nhanh hơn ${(lv + 1) * 20}%`, cost: lv => [120000, 280000, 500000][lv], max: 3 },
+  oil: { name: 'Dầu chiên xịn', ic: '🫙', d: lv => `Món giữ vàng giòn lâu hơn, khó khét hơn (cấp ${lv + 1})`, cost: lv => [150000, 330000][lv], max: 2 },
+  fan: { name: 'Quạt mát cho khách', ic: '🌀', d: lv => `Khách kiên nhẫn hơn ${(lv + 1) * 20}%`, cost: lv => [110000, 250000][lv], max: 2 },
+  drink: { name: 'Tủ nước mát', ic: '🧊', d: lv => lv === 0 ? 'Bán thêm 🍹 Trà tắc và 🥫 Nước ngọt' : 'Bán thêm 🧋 Trà sữa, giá cao', cost: lv => [200000, 400000][lv], max: 2 },
+  sign: { name: 'Bảng hiệu đèn LED', ic: '💡', d: lv => `Khách đến đông hơn, tip cao hơn`, cost: lv => [180000, 380000][lv], max: 2 },
+  decor: { name: 'Đèn lồng trang trí', ic: '🏮', d: lv => lv === 0 ? 'Treo đèn lồng: tip thêm 10%' : 'Dây đèn màu: khách kiên nhẫn thêm 15%', cost: lv => [230000, 450000][lv], max: 2 },
+  queue: { name: 'Thêm chỗ đứng', ic: '🧍', d: lv => 'Phục vụ 4 khách cùng lúc thay vì 3', cost: lv => [350000][lv], max: 1 }
 };
 const slotsCount = () => 3 + save.up.slot;
 const cookMul = () => 1 + save.up.fire * 0.2;
-const goalOf = d => 60000 + (d - 1) * 35000;
+const perfEnd = () => 1.9 + save.up.oil * 0.45;
+const burnAt = () => 2.4 + save.up.oil * 0.7;
+const goalOf = d => d <= 8 ? 100000 + (d - 1) * 55000 : 485000 + (d - 8) * 45000;
 const DAY_LEN = 150;
-let day = null; // {t, money, served, angry, combo}
+let day = null; // {t, money, served, angry, combo, maxCombo, goal, ch, rush}
 let fryer = []; // {type, t, obj, slot}
-let held = null;
+
+// ================= THỬ THÁCH MỖI NGÀY =================
+const CH = [
+  { id: 'perfect', t: n => `Giao ${n} ly toàn món vàng giòn`, n: d => 3 + Math.floor(d / 3), min: 2 },
+  { id: 'combo', t: n => `Đạt combo ×${n}`, n: d => 4 + Math.min(4, Math.floor(d / 3)), min: 2 },
+  { id: 'noangry', t: () => 'Không để khách nào bỏ về', n: () => 1, min: 2 },
+  { id: 'den', t: n => `Giao ${n} ly có 🫘 tương đen`, n: d => 3 + Math.floor(d / 4), min: 3 },
+  { id: 'sop', t: n => `Phục vụ ${n} khách sộp 💎`, n: d => 2 + Math.floor(d / 5), min: 4 },
+  { id: 'drink', t: n => `Bán ${n} ly nước`, n: d => 3 + Math.floor(d / 4), min: 2, need: () => save.up.drink > 0 },
+  { id: 'served', t: n => `Phục vụ ${n} khách vui vẻ`, n: d => 6 + Math.min(10, d), min: 2 }
+];
+function pickChallenge() {
+  if (save.day < 2) return null;
+  const pool = CH.filter(c => save.day >= c.min && (!c.need || c.need()));
+  const c = pool[(save.day * 7 + Math.floor(Math.random() * pool.length)) % pool.length];
+  return { id: c.id, n: c.n(save.day), p: 0, done: false, fail: false, text: c.t(c.n(save.day)), reward: 30000 + save.day * 10000 };
+}
+function chProgress(id, v = 1, abs = false) {
+  const c = day && day.ch; if (!c || c.id !== id || c.done || c.fail) return;
+  c.p = abs ? Math.max(c.p, v) : c.p + v;
+  if (c.p >= c.n && id !== 'noangry') { c.done = true; toast(`🎯 Hoàn thành thử thách! +${fmt(c.reward)}đ cuối ngày`, 2600); sfx('levelup', 0.45, 1.2); }
+  hud();
+}
+function chText(c) { if (!c) return ''; if (c.id === 'noangry') return `🎯 ${c.fail ? '✗' : '✓'} ${c.text}`; return `🎯 ${c.text} <small>${Math.min(c.p, c.n)}/${c.n}</small>`; }
 
 // ================= KHÁCH =================
 let customers = [];
-const QUEUE = [{ x: -1.15, z: 1.25 }, { x: 0, z: 1.3 }, { x: 1.15, z: 1.25 }];
+const QUEUES = [[{ x: -1.15, z: 1.25 }, { x: 0, z: 1.3 }, { x: 1.15, z: 1.25 }], [{ x: -1.6, z: 1.25 }, { x: -0.54, z: 1.32 }, { x: 0.54, z: 1.32 }, { x: 1.6, z: 1.25 }]];
+const queue = () => QUEUES[save.up.queue ? 1 : 0];
 const fx = document.getElementById('fx');
 function availableFoods() { return Object.keys(FOOD).filter(k => FOOD[k].day <= save.day); }
-function makeOrder() {
+function availableDrinks() { return Object.keys(DRINK).filter(k => save.up.drink >= DRINK[k].lv); }
+function pickType() {
+  const r = Math.random();
+  if (save.day >= 3 && r < 0.13) return 'sop';
+  if (save.day >= 2 && r < 0.31) return 'voi';
+  return 'thuong';
+}
+function makeOrder(type) {
   const av = availableFoods(); const items = {};
-  const n = 1 + Math.floor(Math.random() * Math.min(3, 1 + save.day * 0.6));
-  for (let i = 0; i < n; i++) { const t = av[Math.floor(Math.random() * av.length)]; items[t] = (items[t] || 0) + 1; }
-  const r = Math.random(); const sauce = r < 0.15 ? [] : r < 0.55 ? ['ot'] : r < 0.75 ? ['den'] : ['ot', 'den'];
-  return { items, sauce: save.day >= 2 ? sauce : (r < 0.3 ? [] : ['ot']) };
+  let n = 1 + Math.floor(Math.random() * Math.min(3, 1 + save.day * 0.6));
+  if (type === 'sop') n = 3 + (Math.random() < 0.45 ? 1 : 0);
+  if (type === 'voi') n = Math.min(n, 2);
+  // món mới mở hôm nay xuất hiện nhiều hơn để người chơi làm quen
+  const fresh = av.filter(k => FOOD[k].day === save.day && save.day > 1);
+  for (let i = 0; i < n; i++) { const t = fresh.length && Math.random() < 0.35 ? fresh[0] : av[Math.floor(Math.random() * av.length)]; items[t] = (items[t] || 0) + 1; }
+  let sauce;
+  if (save.day < 2) sauce = Math.random() < 0.3 ? [] : ['ot'];
+  else {
+    const opts = [[[], 15], [['ot'], 38], [['den'], 20], [['ot', 'den'], 22]];
+    if (save.day >= 6) opts.push([['phomai'], 20], [['ot', 'phomai'], 12]);
+    let w = Math.random() * opts.reduce((a, o) => a + o[1], 0); sauce = opts[0][0];
+    for (const o of opts) { w -= o[1]; if (w <= 0) { sauce = o[0]; break; } }
+  }
+  const ad = availableDrinks(); let drink = null;
+  if (ad.length && Math.random() < (type === 'sop' ? 0.8 : 0.35)) drink = ad[Math.floor(Math.random() * ad.length)];
+  return { items, sauce, drink };
 }
 function orderText(o) {
   const parts = Object.entries(o.items).map(([t, n]) => `${FOOD[t].em} ${FOOD[t].name} ×${n}`);
   parts.push(o.sauce.length ? o.sauce.map(s => SAUCE[s].em + ' ' + SAUCE[s].name).join(' + ') : '🚫 Không tương');
+  if (o.drink) parts.push(DRINK[o.drink].em + ' ' + DRINK[o.drink].name);
   return parts.join('<br>');
 }
+const TYPES = { thuong: { pat: 1, tip: 1, rep: 1, tag: '' }, voi: { pat: 0.6, tip: 2, rep: 1, tag: '⚡ Đang vội · tip ×2' }, sop: { pat: 1.15, tip: 1.8, rep: 2, tag: '💎 Khách sộp' } };
 function spawnCustomer() {
-  const free = QUEUE.findIndex((q, i) => !customers.some(c => c.slot === i && !c.leaving));
+  const Q = queue();
+  const free = Q.findIndex((q, i) => !customers.some(c => c.slot === i && !c.leaving && c.state !== 'leave'));
   if (free < 0 || !loadedPeople.length) return;
   const recent = customers.map(c => c.key);
   let pool = loadedPeople.filter(k => !recent.includes(k)); if (!pool.length) pool = loadedPeople;
   const key = pool[Math.floor(Math.random() * pool.length)];
   const p = new Person(key, G['p_' + key]);
   const fromLeft = Math.random() < 0.5; const sx = fromLeft ? -9 : 9;
-  const qx = QUEUE[free].x * (narrow ? 0.62 : 1);
+  const qx = Q[free].x * (narrow ? 0.62 : 1);
   p.root.position.set(sx, 0, 3.0); world.add(p.root);
-  const patience = (32 + Math.random() * 10 - Math.min(10, save.day)) * (1 + save.up.fan * 0.2);
-  const c = { p, key, slot: free, state: 'walk', t: 0, order: makeOrder(), patience, maxP: patience, path: [new THREE.Vector3(qx + (fromLeft ? -0.6 : 0.6), 0, 3.0), new THREE.Vector3(qx, 0, QUEUE[free].z)], idleAnim: Math.random() < 0.5 ? 'idle_waiting_01' : 'idle_neutral_01' };
-  p.play(Math.random() < 0.5 ? 'walk_neutral_01' : 'walk_stroll_01');
-  const el = document.createElement('div'); el.className = 'bub'; el.style.display = 'none';
+  const type = pickType(); const T = TYPES[type];
+  const patience = (32 + Math.random() * 10 - Math.min(10, save.day)) * (1 + save.up.fan * 0.2) * (save.up.decor >= 2 ? 1.15 : 1) * T.pat;
+  const idle = ['idle_waiting_01', 'idle_neutral_01', 'cell_phone_textmessage', 'idle_waiting_01'][Math.floor(Math.random() * (type === 'voi' ? 1 : 4))];
+  const c = { p, key, slot: free, type, state: 'walk', t: 0, order: makeOrder(type), patience, maxP: patience, path: [new THREE.Vector3(qx + (fromLeft ? -0.6 : 0.6), 0, 3.0), new THREE.Vector3(qx, 0, Q[free].z)], idleAnim: idle };
+  p.play(type === 'voi' ? 'walk_neutral_01' : Math.random() < 0.5 ? 'walk_neutral_01' : 'walk_stroll_01', { speed: type === 'voi' ? 1.3 : 1 });
+  c.walkSp = type === 'voi' ? 1.6 : 1.25;
+  const el = document.createElement('div'); el.className = 'bub' + (type !== 'thuong' ? ' ' + type : ''); el.style.display = 'none';
   el.addEventListener('pointerdown', ev => { ev.stopPropagation(); serve(c); });
   fx.appendChild(el); c.el = el;
   customers.push(c);
@@ -347,7 +478,7 @@ function updateCustomers(dt) {
       if (!tgt) { if (c.state === 'leave') { c.gone = true; world.remove(c.p.root); c.el.remove(); continue; } c.state = 'wait'; c.t = 0; c.p.play(c.idleAnim); c.p.root.rotation.y = Math.PI; c.el.style.display = ''; renderBubble(c); greet(c); continue; }
       const d = tgt.clone().sub(pos); d.y = 0; const dist = d.length();
       if (dist < 0.06) { c.path.shift(); continue; }
-      const sp = 1.25; pos.addScaledVector(d.normalize(), Math.min(dist, sp * dt));
+      const sp = c.state === 'leave' ? 1.25 : c.walkSp; pos.addScaledVector(d.normalize(), Math.min(dist, sp * dt));
       const want = Math.atan2(d.x, d.z); c.p.root.rotation.y += Math.atan2(Math.sin(want - c.p.root.rotation.y), Math.cos(want - c.p.root.rotation.y)) * Math.min(1, dt * 8);
     } else if (c.state === 'wait') {
       c.patience -= dt;
@@ -367,8 +498,8 @@ function updateCustomers(dt) {
 }
 function renderBubble(c) {
   const ratio = Math.max(0, c.patience / c.maxP); const col = ratio > 0.5 ? '#4cc35a' : ratio > 0.25 ? '#f2b531' : '#e2463a';
-  const ready = matchCup(c.order).ok;
-  const html = `${orderText(c.order)}<div class="pt"><i style="width:${ratio * 100}%;background:${col}"></i></div>${cart.cupItems.length ? '<span class="giao">Bấm để giao ly</span>' : ''}`;
+  const ready = matchCup(c.order).ok; const tag = TYPES[c.type].tag;
+  const html = `${tag ? `<span class="tag">${tag}</span>` : ''}${orderText(c.order)}<div class="pt"><i style="width:${Math.round(ratio * 100)}%;background:${col}"></i></div>${cart.cupItems.length ? '<span class="giao">Bấm để giao ly</span>' : ''}`;
   if (c._h !== html) { c.el.innerHTML = html; c._h = html; }
   c.el.classList.toggle('ready', ready);
 }
@@ -382,7 +513,9 @@ function leaveAngry(c, msg) {
   if (c.state !== 'wait') return;
   c.state = 'react'; c.t = 0; c.reactT = 2.2; c.el.style.display = 'none';
   c.p.play('idle_angry_01', { once: true }); sfx('angry', 0.5);
-  popText(c.p.root.position, msg, '#ff7a6a'); day.angry++; day.combo = 0; save.rep = Math.max(1, save.rep - 0.15); hud();
+  popText(c.p.root.position, msg, '#ff7a6a'); day.angry++; day.combo = 0; save.rep = Math.max(1, save.rep - 0.15);
+  if (day.ch && day.ch.id === 'noangry' && !day.ch.fail) { day.ch.fail = true; toast('🎯 Thử thách hôm nay đã hỏng: có khách bỏ về', 2200); }
+  hud(); updateBar();
 }
 
 // người đi đường (không mua)
@@ -406,7 +539,7 @@ function updateWalkers(dt) {
 function cupState() {
   const items = {}; let raw = 0, burnt = 0, perfect = 0;
   for (const it of cart.cupItems) { items[it.type] = (items[it.type] || 0) + 1; if (it.q === 'raw') raw++; else if (it.q === 'burnt') burnt++; else if (it.q === 'perfect') perfect++; }
-  return { items, raw, burnt, perfect, sauce: [...(cart.cupSauce || [])].sort() };
+  return { items, raw, burnt, perfect, sauce: [...cart.cupSauce].sort(), drink: cart.cupDrink ? cart.cupDrink.type : null };
 }
 function matchCup(order) {
   if (!cart.cupItems.length) return { ok: false };
@@ -414,96 +547,143 @@ function matchCup(order) {
   const keys = new Set([...Object.keys(want), ...Object.keys(s.items)]);
   for (const k of keys) if ((want[k] || 0) !== (s.items[k] || 0)) return { ok: false, why: 'items' };
   if (order.sauce.slice().sort().join() !== s.sauce.join()) return { ok: false, why: 'sauce' };
+  if ((order.drink || null) !== s.drink) return { ok: false, why: 'drink' };
   return { ok: true, s };
 }
 function serve(c) {
   if (state !== 'play' || c.state !== 'wait') return;
-  if (!cart.cupItems.length) { toast('Ly còn trống! Chiên xong rồi bấm vào xiên để bỏ vào ly.'); return; }
+  if (!cart.cupItems.length) { toast('Ly còn trống! Chiên xong rồi bấm vào món để bỏ vào ly.'); return; }
   const m = matchCup(c.order);
   chef.play('documents_take', { once: true, speed: 1.3, after: () => chef.play('idle_neutral_01') });
   if (!m.ok) {
     c.p.play('gestic_listen_deny_01', { once: true, after: () => c.state === 'wait' && c.p.play(c.idleAnim) });
-    popText(c.p.root.position, m.why === 'sauce' ? 'Sai tương rồi!' : 'Không phải món tôi gọi!', '#ffb36a'); sfx('angry', 0.35, 1.3);
+    popText(c.p.root.position, m.why === 'sauce' ? 'Sai tương rồi!' : m.why === 'drink' ? (c.order.drink ? 'Còn nước của tôi đâu?' : 'Tôi đâu có gọi nước!') : 'Không phải món tôi gọi!', '#ffb36a'); sfx('angry', 0.35, 1.3);
     c.patience -= 4; return;
   }
+  const T = TYPES[c.type];
   const s = m.s; let price = 0; for (const [t, n] of Object.entries(s.items)) price += FOOD[t].price * n;
+  if (s.drink) price += DRINK[s.drink].price;
   let msg, tip = 0, happy = true;
-  if (s.raw > 0) { msg = 'Còn sống nè!'; happy = false; price = Math.round(price * 0.5); }
-  else if (s.burnt > 0) { msg = 'Hơi khét…'; happy = false; price = Math.round(price * 0.7); }
+  const allPerfect = s.perfect === cart.cupItems.length;
+  if (s.raw > 0) { msg = 'Còn sống nè!'; happy = false; price = Math.round(price * 0.5 / 1000) * 1000; }
+  else if (s.burnt > 0) { msg = 'Hơi khét…'; happy = false; price = Math.round(price * 0.7 / 1000) * 1000; }
   else {
-    const speed = c.patience / c.maxP; day.combo++;
-    tip = Math.round(price * (0.1 + speed * 0.3 + (s.perfect === cart.cupItems.length ? 0.15 : 0) + save.up.sign * 0.05) * (save.rep / 3) / 1000) * 1000;
-    msg = s.perfect === cart.cupItems.length ? (Math.random() < 0.5 ? 'Ngon quá trời!' : 'Vàng giòn tuyệt!') : 'Ngon!';
+    const speed = c.patience / c.maxP; day.combo++; day.maxCombo = Math.max(day.maxCombo, day.combo);
+    tip = Math.round(price * (0.1 + speed * 0.3 + (allPerfect ? 0.15 : 0) + save.up.sign * 0.05 + (save.up.decor >= 1 ? 0.1 : 0)) * (save.rep / 3) * T.tip / 1000) * 1000;
+    msg = c.type === 'voi' ? (speed > 0.4 ? 'Nhanh ghê, cảm ơn!' : 'Kịp giờ rồi!') : c.type === 'sop' ? 'Tuyệt vời, giữ tiền thừa nhé!' : allPerfect ? (Math.random() < 0.5 ? 'Ngon quá trời!' : 'Vàng giòn tuyệt!') : 'Ngon!';
   }
   const comboBonus = happy && day.combo >= 3 ? Math.min(day.combo, 8) * 1000 : 0;
   const total = price + tip + comboBonus;
   day.money += total; save.money += total; save.total += total; day.served++;
-  if (happy) { save.rep = Math.min(5, save.rep + 0.06); } else { save.rep = Math.max(1, save.rep - 0.08); day.combo = 0; }
+  if (happy) { save.rep = Math.min(5, save.rep + 0.06 * T.rep); save.stats.served++; if (allPerfect) save.stats.perfect++; if (s.drink) save.stats.drinks++; }
+  else { save.rep = Math.max(1, save.rep - 0.08); day.combo = 0; }
+  if (happy) {
+    chProgress('served'); chProgress('combo', day.combo, true);
+    if (allPerfect) chProgress('perfect');
+    if (s.sauce.includes('den')) chProgress('den');
+    if (c.type === 'sop') chProgress('sop');
+    if (s.drink) chProgress('drink');
+  }
   popText(c.p.root.position, `+${fmt(total)}đ`, '#ffe066', 0); if (tip) popText(c.p.root.position, `Tip ${fmt(tip)}đ`, '#9fe8a8', 0.35); if (comboBonus) popText(c.p.root.position, `Combo ×${day.combo}!`, '#ff9de0', 0.7);
   popText(c.p.root.position, msg, happy ? '#ffffff' : '#ffb36a', 1.05);
   sfx('coin', 0.6); if (happy && s.perfect) sfx('quest', 0.35, 1.2);
   clearCup(false);
   c.state = 'react'; c.t = 0; c.el.style.display = 'none';
-  if (happy) { const a = ['cheer_01', 'claphands_01', 'gestic_listen_accept_01'][Math.floor(Math.random() * 3)]; c.reactT = 2.4; c.p.play(a, { once: true }); }
+  if (happy) { const a = s.drink && Math.random() < 0.6 ? 'drink_drinking' : ['cheer_01', 'claphands_01', 'gestic_listen_accept_01'][Math.floor(Math.random() * 3)]; c.reactT = 2.4; c.p.play(a, { once: true }); }
   else { c.reactT = 2.0; c.p.play('gestic_listen_deny_01', { once: true }); }
   hud();
 }
 function clickTray(t) {
+  if (state !== 'play') return;
+  if (FOOD[t].day > save.day) return;
   if (fryer.length >= slotsCount()) { toast('Chảo đầy rồi! Đợi chín rồi gắp ra ly nhé.'); return; }
   const used = fryer.map(f => f.slot); let slot = 0; while (used.includes(slot)) slot++;
   const o = makeFood(t); cart.g.add(o);
   const f = { type: t, t: 0, obj: o, slot, q: 'raw' }; fryer.push(f); posFry(f, 0);
   sfx('place', 0.5); clickables.push({ obj: o, kind: 'fry', data: f });
-  splash();
+  splash(); updateHint(); updateBar();
 }
 function posFry(f, time) {
   const n = slotsCount(); const a = f.slot / n * Math.PI * 2 + time * 0.25;
   f.obj.position.set(Math.cos(a) * 0.085, cart.top + 0.13 + Math.sin(time * 6 + f.slot) * 0.004, 0.12 + Math.sin(a) * 0.085);
   f.obj.rotation.set(0, -a + Math.PI / 2, 0);
 }
-function quality(f) { const p = f.t / (FOOD[f.type].cook / cookMul()); return p < 1 ? 'raw' : p < 1.9 ? 'perfect' : p < 2.4 ? 'done' : 'burnt'; }
+function quality(f) { const p = f.t / (FOOD[f.type].cook / cookMul()); return p < 1 ? 'raw' : p < perfEnd() ? 'perfect' : p < burnAt() ? 'done' : 'burnt'; }
+function discardFry(f) { fryer = fryer.filter(x => x !== f); cart.g.remove(f.obj); removeClickable(f.obj); sfx('trash', 0.5); updateHint(); updateBar(); }
 function clickFry(f) {
-  if (cart.cupItems.length >= 4) { toast('Ly đầy rồi (tối đa 4 xiên)! Giao cho khách hoặc bỏ vào thùng rác.'); return; }
+  if (state !== 'play') return;
   const q = quality(f);
+  if (q === 'burnt') { discardFry(f); toast('Món khét đã bỏ vào thùng rác 🗑', 1400); return; }
+  if (cart.cupItems.length >= 4) { toast('Ly đầy rồi (tối đa 4 món)! Giao cho khách hoặc bỏ vào thùng rác.'); return; }
   fryer = fryer.filter(x => x !== f); removeClickable(f.obj);
   cart.cupItems.push({ type: f.type, q, obj: f.obj });
   const i = cart.cupItems.length - 1;
   f.obj.rotation.set(0, 0, Math.PI / 2 - 0.15 + (i % 2) * 0.3); f.obj.position.set(-0.5 + (i - 1.5) * 0.025, cart.top + 0.24, 0.1 + (i % 2 - 0.5) * 0.03);
+  // món đã có tương thì nhuộm luôn màu tương
+  for (const s of cart.cupSauce) f.obj.traverse(m => { if (m.isMesh) m.material.color.lerp(new THREE.Color(SAUCE[s].col), 0.35); });
   sfx('place', 0.5, 1.3);
-  if (q === 'raw') toast('Ối, xiên này còn sống! Khách sẽ không vui đâu…', 1800);
-  if (q === 'burnt') toast('Xiên này khét rồi! Bỏ vào thùng rác cho chắc.', 1800);
+  if (q === 'raw') toast('Ối, món này còn sống! Khách sẽ không vui đâu…', 1800);
   if (q === 'perfect') sparkle(f.obj.getWorldPosition(new THREE.Vector3()));
   refreshBubbles();
 }
+// vớt món chín nhất (ưu tiên vàng giòn), bỏ món khét
+function scoopBest() {
+  if (state !== 'play') return;
+  const burnt = fryer.find(f => quality(f) === 'burnt'); if (burnt) return clickFry(burnt);
+  const ready = fryer.filter(f => quality(f) !== 'raw').sort((a, b) => b.t / FOOD[b.type].cook - a.t / FOOD[a.type].cook)[0];
+  if (ready) clickFry(ready); else if (fryer.length) toast('Chưa chín đâu, chờ chút nhé!', 1200); else toast('Chọn món sống để thả vào chảo trước nhé.', 1800);
+}
 function clickSauce(s) {
-  if (!cart.cupItems.length) { toast('Bỏ xiên vào ly trước rồi mới rưới tương nhé!'); return; }
-  cart.cupSauce = cart.cupSauce || new Set();
+  if (state !== 'play' || SAUCE[s].day > save.day) return;
+  if (!cart.cupItems.length) { toast('Bỏ món vào ly trước rồi mới rưới tương nhé!'); return; }
   if (cart.cupSauce.has(s)) { toast(SAUCE[s].name + ' đã có rồi!', 1200); return; }
-  cart.cupSauce.add(s); sfx('potion', 0.5, s === 'ot' ? 1.2 : 0.9);
-  const b = cart.sauceObjs[s]; const home = b.position.clone();
+  cart.cupSauce.add(s); sfx('potion', 0.5, s === 'ot' ? 1.2 : s === 'den' ? 0.9 : 1.05);
+  const b = cart.sauceObjs[s]; if (!b.userData.home) b.userData.home = b.position.clone(); const home = b.userData.home;
   effects.push({ t: 0.6, T: 0.6, f: k => { const u = 1 - k; b.position.set(home.x + (-0.5 - home.x) * Math.sin(u * Math.PI) * 0.7, home.y + Math.sin(u * Math.PI) * 0.18, home.z + (0.1 - home.z) * Math.sin(u * Math.PI) * 0.7); b.rotation.z = -Math.sin(u * Math.PI) * 2; }, end: () => { b.position.copy(home); b.rotation.z = 0; } });
-  for (const it of cart.cupItems) it.obj.traverse(m => { if (m.isMesh) m.material.color.lerp(new THREE.Color(s === 'ot' ? 0xb8200f : 0x2a1408), 0.35); });
-  drip(s === 'ot' ? 0xd02a1a : 0x3a1a0a);
+  for (const it of cart.cupItems) it.obj.traverse(m => { if (m.isMesh) m.material.color.lerp(new THREE.Color(SAUCE[s].col), 0.35); });
+  drip(SAUCE[s].col);
+  refreshBubbles();
+}
+function clickDrink(d) {
+  if (state !== 'play' || save.up.drink < DRINK[d].lv) return;
+  if (cart.cupDrink) { if (cart.cupDrink.type === d) { toast('Đã có ' + DRINK[d].name + ' rồi!', 1200); return; } cart.g.remove(cart.cupDrink.obj); }
+  const o = makeDrink(d); o.position.set(-0.3, cart.top, 0.44); cart.g.add(o);
+  cart.cupDrink = { type: d, obj: o }; sfx('potion', 0.45, 0.7);
   refreshBubbles();
 }
 function clearCup(trash = true) {
+  const had = cart.cupItems.length || cart.cupDrink;
   for (const it of cart.cupItems) cart.g.remove(it.obj); cart.cupItems = []; cart.cupSauce = new Set();
-  if (trash) sfx('trash', 0.5); refreshBubbles();
+  if (cart.cupDrink) { cart.g.remove(cart.cupDrink.obj); cart.cupDrink = null; }
+  if (trash && had) sfx('trash', 0.5); refreshBubbles();
+}
+function clickTrash() {
+  if (state !== 'play') return;
+  if (cart.cupItems.length || cart.cupDrink) { clearCup(true); return; }
+  const b = fryer.find(f => quality(f) === 'burnt'); if (b) discardFry(b); else toast('Thùng rác dùng để bỏ ly làm sai hoặc món khét.', 1600);
+}
+// giao ly cho khách đang đợi đúng món (ưu tiên khách sắp hết kiên nhẫn)
+function serveBest() {
+  if (state !== 'play') return;
+  const w = customers.filter(x => x.state === 'wait' && matchCup(x.order).ok).sort((a, b) => a.patience - b.patience)[0];
+  if (w) serve(w);
+  else if (cart.cupItems.length) toast('Chưa có khách nào gọi đúng ly này. Kiểm tra lại món, tương và nước nhé!', 2200);
+  else toast('Ly còn trống!', 1200);
 }
 function removeClickable(obj) { const i = clickables.findIndex(c => c.obj === obj); if (i >= 0) clickables.splice(i, 1); }
-function refreshBubbles() { for (const c of customers) if (c.state === 'wait') renderBubble(c); updateHint(); }
+function refreshBubbles() { for (const c of customers) if (c.state === 'wait') renderBubble(c); updateHint(); updateBar(); }
 
 // ================= CHỌN BẰNG CHUỘT =================
 const ray = new THREE.Raycaster(); const mouse = new THREE.Vector2();
 let hover = null;
+function shown(o) { while (o) { if (!o.visible) return false; o = o.parent; } return true; }
 function pick(e) {
   mouse.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); ray.setFromCamera(mouse, camera);
-  const objs = clickables.map(c => c.obj); const hits = ray.intersectObjects(objs, true);
+  const live = clickables.filter(c => shown(c.obj)); const objs = live.map(c => c.obj); const hits = ray.intersectObjects(objs, true);
   if (!hits.length) return null;
-  let o = hits[0].object; while (o && !objs.includes(o)) o = o.parent;
-  // ưu tiên xiên trong chảo
-  const fryHit = hits.map(h => { let x = h.object; while (x && !objs.includes(x)) x = x.parent; return clickables.find(c => c.obj === x); }).find(c => c && c.kind === 'fry');
-  return fryHit || clickables.find(c => c.obj === o);
+  const owner = h => { let x = h.object; while (x && !objs.includes(x)) x = x.parent; return live.find(c => c.obj === x); };
+  // ưu tiên món trong chảo
+  return hits.map(owner).find(c => c && c.kind === 'fry') || owner(hits[0]);
 }
 canvas.addEventListener('pointerdown', e => {
   if (state !== 'play') return;
@@ -515,9 +695,10 @@ canvas.addEventListener('pointerdown', e => {
   }
   if (c.kind === 'tray') clickTray(c.data);
   else if (c.kind === 'fry') clickFry(c.data);
-  else if (c.kind === 'pot') { const ready = fryer.filter(f => quality(f) !== 'raw').sort((a, b) => b.t - a.t)[0]; if (ready) clickFry(ready); else if (fryer.length) toast('Chưa chín đâu, chờ chút nhé!', 1200); else toast('Bấm vào đĩa đồ sống bên trái để thả vào chảo.', 1800); }
+  else if (c.kind === 'pot') scoopBest();
   else if (c.kind === 'sauce') clickSauce(c.data);
-  else if (c.kind === 'trash') { if (cart.cupItems.length) clearCup(true); else { const b = fryer.find(f => quality(f) === 'burnt'); if (b) { fryer = fryer.filter(x => x !== b); cart.g.remove(b.obj); removeClickable(b.obj); sfx('trash', 0.5); } } }
+  else if (c.kind === 'drink') clickDrink(c.data);
+  else if (c.kind === 'trash') clickTrash();
   else if (c.kind === 'cup') { const w = customers.filter(x => x.state === 'wait').find(x => matchCup(x.order).ok); if (w) serve(w); else if (cart.cupItems.length) toast('Bấm vào bong bóng của khách để giao ly. Muốn làm lại thì bấm thùng rác.', 2200); }
 });
 canvas.addEventListener('pointermove', e => {
@@ -534,11 +715,15 @@ function spr(color, size, add = true) { const s = new THREE.Sprite(new THREE.Spr
 function splash() { for (let i = 0; i < 8; i++) { const s = spr(0xffd27a, 0.04); s.position.set((Math.random() - .5) * 0.2, cart.top + 0.16, 0.12 + (Math.random() - .5) * 0.2); const v = new THREE.Vector3((Math.random() - .5) * 0.6, 0.6 + Math.random() * 0.6, (Math.random() - .5) * 0.6); effects.push({ t: 0.4, T: 0.4, f: (k, dt) => { v.y -= 3 * dt; s.position.addScaledVector(v, dt); s.material.opacity = k; }, end: () => world.remove(s) }); } }
 function sparkle(p) { for (let i = 0; i < 8; i++) { const s = spr(0xfff0a0, 0.06); s.position.copy(p); const v = new THREE.Vector3((Math.random() - .5), Math.random() * 0.8, (Math.random() - .5)); effects.push({ t: 0.6, T: 0.6, f: (k, dt) => { s.position.addScaledVector(v, dt); s.material.opacity = k; }, end: () => world.remove(s) }); } }
 function drip(color) { for (let i = 0; i < 10; i++) { const s = spr(color, 0.035, false); s.position.set(-0.5 + (Math.random() - .5) * 0.06, cart.top + 0.36, 0.1 + (Math.random() - .5) * 0.05); const v = new THREE.Vector3(0, -0.4 - Math.random() * 0.4, 0); effects.push({ t: 0.5, T: 0.5, f: (k, dt) => { s.position.addScaledVector(v, dt); }, end: () => world.remove(s) }); } }
-let bubbleT = 0;
+let bubbleT = 0, flameT = 0;
 function fryFx(dt, time) {
-  bubbleT -= dt; const n = fryer.length;
+  bubbleT -= dt; flameT -= dt; const n = fryer.length;
   if (n && bubbleT <= 0) { bubbleT = 0.06 / n; const s = spr(0xfff3c0, 0.025 + Math.random() * 0.02); s.position.set((Math.random() - .5) * 0.26, cart.top + 0.155, 0.12 + (Math.random() - .5) * 0.26); effects.push({ t: 0.35, T: 0.35, f: (k, dt) => { s.position.y += dt * 0.08; s.material.opacity = k; }, end: () => world.remove(s) }); }
   if (n && Math.random() < dt * 3) { const s = spr(0xffffff, 0.12, false); s.material.opacity = 0.25; s.position.set((Math.random() - .5) * 0.2, cart.top + 0.2, 0.12); effects.push({ t: 1.4, T: 1.4, f: (k, dt) => { s.position.y += dt * 0.35; s.scale.setScalar(0.12 + (1 - k) * 0.3); s.material.opacity = 0.22 * k; }, end: () => world.remove(s) }); }
+  // khói đen khi có món khét
+  for (const f of fryer) if (f.q === 'burnt' && Math.random() < dt * 6) { const s = spr(0x221a16, 0.1, false); s.material.opacity = 0.6; s.position.copy(f.obj.position); s.position.y += 0.05; effects.push({ t: 1.2, T: 1.2, f: (k, dt) => { s.position.y += dt * 0.4; s.scale.setScalar(0.1 + (1 - k) * 0.25); s.material.opacity = 0.55 * k; }, end: () => world.remove(s) }); }
+  // lửa dưới chảo (to hơn khi nâng cấp lửa)
+  if (state === 'play' && flameT <= 0) { flameT = 0.09 / (1 + save.up.fire * 0.6); const a = Math.random() * Math.PI * 2, r = 0.12 + Math.random() * 0.06; const s = spr(save.up.fire >= 2 ? 0x6aa8ff : 0xff7a2a, 0.05 + save.up.fire * 0.012); s.position.set(Math.cos(a) * r, cart.top + 0.02, 0.12 + Math.sin(a) * r); effects.push({ t: 0.35, T: 0.35, f: (k, dt) => { s.position.y += dt * 0.12; s.material.opacity = k; }, end: () => world.remove(s) }); }
   if (sizzleGain) sizzleGain.gain.value += ((state === 'play' ? Math.min(0.12, n * 0.035) : 0) - sizzleGain.gain.value) * Math.min(1, dt * 5);
 }
 function popText(pos, txt, color, delay = 0) {
@@ -554,18 +739,20 @@ const fryBars = new Map(); const labels = [];
 function makeLabels() {
   for (const l of labels) l.el.remove(); labels.length = 0;
   const add = (txt, obj, dy) => { const el = document.createElement('div'); el.className = 'lab'; el.textContent = txt; fx.appendChild(el); labels.push({ el, obj, dy }); };
-  for (const t of cart.trays) { const F = FOOD[t.type]; if (F.day <= save.day) add(F.em + ' ' + F.name, t.plate, 0.12); t.plate.visible = t.pile.visible = F.day <= save.day; }
-  add('🔥 Chảo dầu', cart.pot, 0.36); add('🥤 Ly', cart.cup, 0.32); add('🌶️ Ớt', cart.sauceObjs.ot, 0.34);
-  if (save.day >= 2) add('🫘 Tương đen', cart.sauceObjs.den, 0.34); cart.sauceObjs.den.visible = save.day >= 2;
+  for (const t of cart.trays) { const F = FOOD[t.type]; if (F.day <= save.day) add(F.em + ' ' + F.name, t.plate, 0.12); }
+  add('🔥 Chảo dầu', cart.pot, 0.36); add('🥡 Ly', cart.cup, 0.32);
+  for (const s in SAUCE) if (SAUCE[s].day <= save.day) add(SAUCE[s].em + ' ' + SAUCE[s].name.replace('Tương ', '').replace('Sốt ', ''), cart.sauceObjs[s], 0.34);
+  for (const d in DRINK) if (save.up.drink >= DRINK[d].lv) add(DRINK[d].em + ' ' + DRINK[d].name, cart.drinkObjs[d], 0.3);
 }
 function updateLabels() {
-  for (const l of labels) { if (!l.obj.visible) { l.el.style.display = 'none'; continue; } const p = l.obj.getWorldPosition(new THREE.Vector3()); p.y += l.dy; p.project(camera); l.el.style.display = ''; l.el.style.left = ((p.x + 1) / 2 * innerWidth) + 'px'; l.el.style.top = ((1 - p.y) / 2 * innerHeight) + 'px'; }
+  for (const l of labels) { if (!shown(l.obj)) { l.el.style.display = 'none'; continue; } const p = l.obj.getWorldPosition(new THREE.Vector3()); p.y += l.dy; p.project(camera); l.el.style.display = ''; l.el.style.left = ((p.x + 1) / 2 * innerWidth) + 'px'; l.el.style.top = ((1 - p.y) / 2 * innerHeight) + 'px'; }
   for (const f of fryer) {
     let b = fryBars.get(f); if (!b) { b = document.createElement('div'); b.className = 'tbar'; b.innerHTML = '<i></i>'; fx.appendChild(b); fryBars.set(f, b); }
     const p = f.obj.getWorldPosition(new THREE.Vector3()); p.y += 0.12; p.project(camera);
     b.style.left = ((p.x + 1) / 2 * innerWidth) + 'px'; b.style.top = ((1 - p.y) / 2 * innerHeight) + 'px';
-    const r = f.t / (FOOD[f.type].cook / cookMul()); const q = quality(f);
-    const i = b.firstChild; i.style.width = Math.min(100, r / 2.4 * 100) + '%'; i.style.background = q === 'raw' ? '#9aa4b0' : q === 'perfect' ? '#4cc35a' : q === 'done' ? '#f2b531' : '#3a2412';
+    const r = f.t / (FOOD[f.type].cook / cookMul()); const q = f.q;
+    const i = b.firstChild; i.style.width = Math.min(100, r / burnAt() * 100) + '%'; i.style.background = q === 'raw' ? '#9aa4b0' : q === 'perfect' ? '#4cc35a' : q === 'done' ? '#f2b531' : '#3a2412';
+    b.style.visibility = state === 'play' ? '' : 'hidden';
   }
   for (const [f, b] of fryBars) if (!fryer.includes(f)) { b.remove(); fryBars.delete(f); }
 }
@@ -573,11 +760,26 @@ function updateFryer(dt, time) {
   for (const f of fryer) {
     f.t += dt; posFry(f, time); const F = FOOD[f.type]; const r = f.t / (F.cook / cookMul());
     const q = quality(f);
-    if (q !== f.q) { f.q = q; if (q === 'perfect') { sfx('ui', 0.4, 1.4); sparkle(f.obj.getWorldPosition(new THREE.Vector3())); } }
+    if (q !== f.q) { f.q = q; if (q === 'perfect') { sfx('ui', 0.4, 1.4); sparkle(f.obj.getWorldPosition(new THREE.Vector3())); } if (q === 'burnt') sfx('angry', 0.18, 1.6); updateBar(); }
     const L = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
-    const c = r < 1 ? L(F.raw, F.done, r) : r < 1.9 ? F.done : L(F.done, F.burnt, Math.min(1, (r - 1.9) / 0.8));
-    if (!f.sauced) mulObj(f.obj, c);
+    const pe = perfEnd(), be = burnAt();
+    const c = r < 1 ? L(F.raw, F.done, r) : r < pe ? F.done : L(F.done, F.burnt, Math.min(1, (r - pe) / (be - pe + 0.3)));
+    mulObj(f.obj, c);
   }
+}
+
+// ================= TRỜI TỐI DẦN =================
+const C_SUN0 = new THREE.Color(0xffb070), C_SUN1 = new THREE.Color(0x8a78b8), C_FOG0 = new THREE.Color(0x8a6a8a), C_FOG1 = new THREE.Color(0x2c2340), C_SKY1 = new THREE.Color(0x3c3c70), WHITE = new THREE.Color(0xffffff);
+let dusk = 0.2;
+function updateSky(dt) {
+  const want = state === 'play' || state === 'pause' ? 0.15 + 0.85 * (1 - day.t / DAY_LEN) : state === 'dayend' ? 1 : 0.2;
+  dusk += (want - dusk) * Math.min(1, dt * 0.8);
+  const k = dusk;
+  sun.intensity = 2.2 - 1.7 * k; sun.color.copy(C_SUN0).lerp(C_SUN1, k);
+  hemi.intensity = 1.05 - 0.55 * k;
+  scene.fog.color.copy(C_FOG0).lerp(C_FOG1, k); skyMat.color.copy(WHITE).lerp(C_SKY1, k);
+  const lamp = 4 + 20 * Math.max(0, k - 0.25) / 0.75; for (const L of lampLights) L.intensity = lamp;
+  if (cart.decoLight) cart.decoLight.intensity = save && save.up.decor > 0 ? (0.6 + 4 * k) * (1 + 0.08 * Math.sin(performance.now() / 300)) : 0;
 }
 
 // ================= CHU KỲ NGÀY =================
@@ -586,27 +788,43 @@ function startDay() {
   initAudio();
   for (const c of customers) { world.remove(c.p.root); c.el.remove(); } customers = [];
   for (const f of fryer) { cart.g.remove(f.obj); removeClickable(f.obj); } fryer = []; clearCup(false);
-  day = { t: DAY_LEN, money: 0, served: 0, angry: 0, combo: 0, goal: goalOf(save.day) };
-  spawnT = 1; state = 'play'; show(null); makeLabels(); hud(); updateHint();
+  day = { t: DAY_LEN, money: 0, served: 0, angry: 0, combo: 0, maxCombo: 0, goal: goalOf(save.day), ch: pickChallenge(), rushAt: save.day >= 2 ? 70 + Math.random() * 35 : -1, rush: 0 };
+  spawnT = 1; state = 'play'; layoutCart(); show(null); makeLabels(); buildBar(); hud(); updateHint();
   const unlock = Object.values(FOOD).find(F => F.day === save.day && save.day > 1);
+  const sUnlock = Object.values(SAUCE).find(S => S.day === save.day && save.day > 1);
   toast(save.day === 1 ? 'Ngày đầu tiên! Bấm đĩa cá viên để thả vào chảo dầu 🔥' : unlock ? `Món mới: ${unlock.em} ${unlock.name}!` : `Ngày ${save.day} – mục tiêu ${fmt(day.goal)}đ`, 3500);
-  if (save.day === 2) setTimeout(() => toast('Có thêm 🫘 Tương đen! Đọc kỹ khách muốn tương gì nhé.', 3500), 4000);
+  if (sUnlock) setTimeout(() => state === 'play' && toast(`Có thêm ${sUnlock.em} ${sUnlock.name}! Đọc kỹ khách muốn tương gì nhé.`, 3500), 4000);
+  else if (day.ch) setTimeout(() => state === 'play' && toast('🎯 Thử thách hôm nay: ' + day.ch.text, 3200), 4000);
 }
+function starsOf(d) { return d.money >= d.goal * 1.7 ? 3 : d.money >= d.goal * 1.35 ? 2 : d.money >= d.goal ? 1 : 0; }
 function endDay() {
-  state = 'dayend';
+  state = 'dayend'; setRush(false);
   for (const c of customers) { c.el.style.display = 'none'; if (c.state === 'wait') leave(c); }
-  const pass = day.money >= day.goal;
+  const c = day.ch; if (c && c.id === 'noangry' && !c.fail && day.served >= 3) c.done = true;
+  const bonus = c && c.done ? c.reward : 0;
+  if (bonus) { save.money += bonus; save.total += bonus; save.stats.ch++; save.rep = Math.min(5, save.rep + 0.1); }
+  const pass = day.money >= day.goal; const st = starsOf(day);
   save.best = Math.max(save.best, save.day);
+  if (pass) save.stars[save.day] = Math.max(save.stars[save.day] || 0, st);
   const stars = Math.round(save.rep * 10) / 10;
   $('dayT').textContent = pass ? `🎉 Hết ngày ${save.day} – Đạt mục tiêu!` : `Hết ngày ${save.day}`;
-  $('dayX').innerHTML = `Bán được <b>${fmt(day.money)}đ</b> (mục tiêu ${fmt(day.goal)}đ)<br>Khách vui lòng: <b>${day.served}</b> · Khách bỏ về: <b>${day.angry}</b><br>Uy tín: <span class="stars">${'★'.repeat(Math.round(save.rep))}${'☆'.repeat(5 - Math.round(save.rep))}</span> ${stars.toFixed(1)}<br>Tổng tiền tiết kiệm: <b>${fmt(save.money)}đ</b>`
-    + (pass ? '' : '<br><small>Chưa đạt mục tiêu — hãy bán lại ngày này nhé (tiền vẫn được giữ).</small>');
+  $('dayX').innerHTML = (pass ? `<div class="stars">${'★'.repeat(st)}${'☆'.repeat(3 - st)}</div>` : '')
+    + `Bán được <b>${fmt(day.money)}đ</b> (mục tiêu ${fmt(day.goal)}đ${pass && st < 3 ? `, ${st + 1} sao từ ${fmt(Math.ceil(day.goal * (st === 1 ? 1.35 : 1.7) / 1000) * 1000)}đ` : ''})<br>Khách vui lòng: <b>${day.served}</b> · Khách bỏ về: <b>${day.angry}</b> · Combo cao nhất: <b>×${day.maxCombo}</b><br>`
+    + (c ? `🎯 ${c.text}: ${c.done ? `<b style="color:#9fe8a8">Hoàn thành! +${fmt(c.reward)}đ</b>` : '<b style="color:#ffb36a">Chưa đạt</b>'}<br>` : '')
+    + `Uy tín: <span class="stars">${'★'.repeat(Math.round(save.rep))}${'☆'.repeat(5 - Math.round(save.rep))}</span> ${stars.toFixed(1)}<br>Tổng tiền tiết kiệm: <b>${fmt(save.money)}đ</b>`
+    + (pass ? nextUnlockText(save.day + 1) : '<br><small>Chưa đạt mục tiêu — hãy bán lại ngày này nhé (tiền vẫn được giữ).</small>');
   const B = $('dayB'); B.innerHTML = '';
   const mk = (t, cls, f) => { const b = document.createElement('button'); b.className = 'big ' + cls; b.textContent = t; b.onclick = f; B.appendChild(b); };
-  if (pass) { save.day++; mk('🛒 Nâng cấp xe hàng', '', openShop); } else mk('Bán lại ngày ' + save.day, '', startDay);
+  if (pass) { save.day++; mk('🛒 Nâng cấp xe hàng', '', openShop); } else { mk('Bán lại ngày ' + save.day, '', startDay); mk('🛒 Nâng cấp', 'alt', openShop); }
   mk('Về menu', 'gray', toMenu);
   persist(); sfx(pass ? 'levelup' : 'angry', 0.6); show('sDay');
   if (pass) chef.play('cheer_01', { once: true, after: () => chef.play('idle_neutral_01') });
+}
+function nextUnlockText(d) {
+  const f = Object.values(FOOD).find(F => F.day === d), s = Object.values(SAUCE).find(S => S.day === d);
+  const parts = []; if (f) parts.push(f.em + ' ' + f.name); if (s) parts.push(s.em + ' ' + s.name);
+  if (d === 2) parts.push('⚡ khách vội'); if (d === 3) parts.push('💎 khách sộp');
+  return parts.length ? `<br><small>Ngày ${d} mở thêm: ${parts.join(', ')}</small>` : '';
 }
 function openShop() {
   $('shopMoney').textContent = fmt(save.money);
@@ -616,11 +834,13 @@ function openShop() {
     const d = document.createElement('div'); d.className = 'it';
     d.innerHTML = `<b>${u.ic} ${u.name}</b> <small>Cấp ${lv}/${u.max}${maxed ? '' : ' → ' + u.d(lv)}</small>`;
     const b = document.createElement('button'); b.textContent = maxed ? 'Đã tối đa' : `Mua ${fmt(cost)}đ`; b.disabled = maxed || save.money < cost;
-    b.onclick = () => { save.money -= cost; save.up[k]++; sfx('coin', 0.6, 0.8); persist(); openShop(); };
+    b.onclick = () => { if (save.money < cost) return; save.money -= cost; save.up[k]++; sfx('coin', 0.6, 0.8); persist(); layoutCart(); openShop(); };
     d.appendChild(b); L.appendChild(d);
   }
+  $('bNextDay').textContent = `Bán ngày ${save.day} ▶`;
   show('sShop');
 }
+function setRush(on) { if (!day) return; day.rush = on ? 22 : 0; $('hRush').style.display = on ? '' : 'none'; }
 
 // ================= HUD & GIAO DIỆN =================
 const $ = id => document.getElementById(id);
@@ -629,33 +849,83 @@ function hud() {
   if (!day) return;
   $('hDay').textContent = save.day; $('hMoney').textContent = fmt(day.money); $('hGoal').textContent = fmt(day.goal);
   $('hGoalBar').style.width = Math.min(100, day.money / day.goal * 100) + '%'; $('hRep').textContent = save.rep.toFixed(1);
+  const ch = $('hCh'); if (day.ch) { ch.style.display = ''; ch.innerHTML = chText(day.ch); ch.classList.toggle('done', !!day.ch.done || (day.ch.id === 'noangry' && !day.ch.fail)); } else ch.style.display = 'none';
 }
 function updateHint() {
   let h;
-  if (!fryer.length && !cart.cupItems.length) h = '① Bấm vào <b>đĩa đồ sống</b> để thả xiên vào chảo dầu';
-  else if (!cart.cupItems.length) h = '② Khi thanh dưới xiên chuyển <b style="color:#4cc35a">xanh</b> là vàng giòn → bấm vào xiên để bỏ vào ly';
-  else h = '③ Rưới <b>tương</b> đúng ý khách → bấm vào <b>bong bóng của khách</b> để giao · Làm sai? Bấm <b>thùng rác</b>';
+  if (!fryer.length && !cart.cupItems.length) h = '① Chọn <b>món sống</b> (đĩa bên trái hoặc nút bên dưới) để thả vào chảo dầu';
+  else if (!cart.cupItems.length) h = '② Khi thanh dưới món chuyển <b style="color:#4cc35a">xanh</b> là vàng giòn → bấm vào món (hoặc nút <b>Vớt</b>) để bỏ vào ly';
+  else h = '③ Rưới <b>tương</b>' + (save.up.drink ? ', thêm <b>nước</b>' : '') + ' đúng ý khách → bấm <b>bong bóng của khách</b> hoặc nút <b>Giao</b> · Làm sai? Bấm <b>🗑</b>';
   $('hint').innerHTML = h;
+}
+// thanh nút nhanh (chạm trên điện thoại hoặc phím tắt trên máy tính)
+const KEYS = { food: ['1', '2', '3', '4', '5', '6', '7'], sauce: { ot: 'Q', den: 'W', phomai: 'E' }, drink: { tratac: 'A', nuocngot: 'S', trasua: 'D' } };
+let barBtns = [];
+function buildBar() {
+  const bar = $('bar'); bar.innerHTML = ''; barBtns = [];
+  const grp = () => { const g = document.createElement('div'); g.className = 'g'; bar.appendChild(g); return g; };
+  const btn = (g, em, label, key, cls, fn, id) => { const b = document.createElement('button'); b.className = 'ab ' + (cls || ''); b.innerHTML = `${em}<small>${label}</small>${key ? `<kbd>${key}</kbd>` : ''}`; b.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); initAudio(); fn(); }); g.appendChild(b); barBtns.push({ b, id }); return b; };
+  const g1 = grp();
+  availableFoods().forEach((t, i) => btn(g1, FOOD[t].em, FOOD[t].name.replace(' chiên', '').replace('Xiên ', ''), KEYS.food[i], '', () => clickTray(t), 'f:' + t));
+  const g2 = grp();
+  btn(g2, '🥢', 'Vớt', 'Space', '', scoopBest, 'scoop');
+  for (const s in SAUCE) if (SAUCE[s].day <= save.day) btn(g2, SAUCE[s].em, SAUCE[s].name.replace('Tương ', '').replace('Sốt ', ''), KEYS.sauce[s], '', () => clickSauce(s), 's:' + s);
+  const ad = availableDrinks();
+  if (ad.length) { const g3 = grp(); for (const d of ad) btn(g3, DRINK[d].em, DRINK[d].name, KEYS.drink[d], '', () => clickDrink(d), 'd:' + d); }
+  const g4 = grp();
+  btn(g4, '✅', 'Giao', 'Enter', 'go', serveBest, 'serve');
+  btn(g4, '🗑', 'Bỏ', 'X', 'tr', clickTrash, 'trash');
+  updateBar();
+}
+function updateBar() {
+  if (!barBtns.length || !cart.cupItems) return;
+  const anyReady = fryer.some(f => f.q !== 'raw');
+  const match = cart.cupItems.length && customers.some(x => x.state === 'wait' && matchCup(x.order).ok);
+  for (const { b, id } of barBtns) b.classList.toggle('hot', (id === 'scoop' && anyReady) || (id === 'serve' && !!match));
 }
 let toastT; function toast(m, ms = 2500) { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), ms); }
 function show(id) { for (const s of document.querySelectorAll('.screen')) s.classList.toggle('on', s.id === id); document.body.classList.toggle('playing', state === 'play'); for (const l of labels) l.el.style.visibility = state === 'play' ? '' : 'hidden'; }
 function toMenu() {
-  state = 'menu'; for (const c of customers) { world.remove(c.p.root); c.el.remove(); } customers = [];
+  state = 'menu'; setRush(false); for (const c of customers) { world.remove(c.p.root); c.el.remove(); } customers = [];
   for (const f of fryer) { cart.g.remove(f.obj); removeClickable(f.obj); } fryer = []; clearCup(false);
+  if (save) layoutCart();
   renderMenu(); show('sMenu');
 }
+let confirmNew = false;
 function renderMenu() {
-  const M = $('menuBtns'); M.innerHTML = '';
-  const mk = (t, cls, f) => { const b = document.createElement('button'); b.className = 'big ' + cls; b.textContent = t; b.onclick = f; M.appendChild(b); };
-  if (save && save.day > 1) { mk(`▶ Tiếp tục: Ngày ${save.day} · ${fmt(save.money)}đ`, 'alt', () => startDay()); M.appendChild(document.createElement('br')); }
-  mk('🔥 Mở hàng mới', '', () => { save = defSave(); persist(); startDay(); });
-  $('helpText').innerHTML = '<b>Cách chơi:</b> Bấm đĩa đồ sống → xiên vào chảo dầu. Khi thanh dưới xiên <b style="color:#6bd16b">xanh lá</b> là chín vàng giòn, bấm xiên để bỏ vào ly. Rưới tương theo yêu cầu, rồi bấm vào bong bóng của khách để giao. Đừng để khét (thanh nâu) hay để khách chờ lâu!';
+  const M = $('menuBtns'); M.innerHTML = ''; confirmNew = false;
+  const mk = (t, cls, f) => { const b = document.createElement('button'); b.className = 'big ' + cls; b.textContent = t; b.onclick = () => f(b); M.appendChild(b); return b; };
+  const has = save && (save.day > 1 || save.total > 0);
+  if (has) { mk(`▶ Tiếp tục: Ngày ${save.day} · ${fmt(save.money)}đ`, 'alt', () => startDay()); M.appendChild(document.createElement('br')); }
+  mk('🔥 Mở hàng mới', '', b => {
+    if (has && !confirmNew) { confirmNew = true; b.textContent = '⚠ Bấm lần nữa: xoá tiến trình cũ'; b.classList.add('gray'); toast('Mở hàng mới sẽ xoá tiền và nâng cấp đang có.', 2600); return; }
+    save = defSave(); persist(); startDay();
+  });
+  const st = $('menuStats');
+  if (has) { const stars = Object.values(save.stars).reduce((a, b) => a + b, 0); st.innerHTML = `🏆 Ngày cao nhất: <b>${Math.max(save.best, save.day)}</b> · ⭐ Sao: <b>${stars}</b> · 😋 Khách vui: <b>${fmt(save.stats.served)}</b> · 🎯 Thử thách: <b>${save.stats.ch}</b>`; }
+  else st.innerHTML = '';
+  $('helpText').innerHTML = '<b>Cách chơi:</b> Chọn món sống → thả vào chảo dầu. Khi thanh dưới món <b style="color:#6bd16b">xanh lá</b> là chín vàng giòn, bấm món (hoặc <b>Vớt</b>) để bỏ vào ly. Rưới tương, thêm nước theo yêu cầu, rồi bấm bong bóng của khách (hoặc <b>Giao</b>). Đừng để khét hay để khách chờ lâu!<br><b>Phím tắt:</b> 1–7 món · Space vớt · Q/W/E tương · A/S/D nước · Enter giao · X bỏ · P tạm dừng · M tắt tiếng';
 }
-$('bPause').onclick = () => { if (state !== 'play') return; state = 'pause'; $('pauseX').innerHTML = `Ngày <b>${save.day}</b> · Đã bán <b>${fmt(day.money)}đ</b> / ${fmt(day.goal)}đ`; show('sPause'); };
-$('bResume').onclick = () => { state = 'play'; show(null); last = performance.now(); };
+function pauseGame() { if (state !== 'play') return; state = 'pause'; $('pauseX').innerHTML = `Ngày <b>${save.day}</b> · Đã bán <b>${fmt(day.money)}đ</b> / ${fmt(day.goal)}đ` + (day.ch ? `<br>${chText(day.ch)}` : ''); show('sPause'); }
+$('bPause').onclick = pauseGame;
+$('bResume').onclick = () => { if (state !== 'pause') return; state = 'play'; show(null); last = performance.now(); };
 $('bQuit').onclick = () => { persist(); toMenu(); };
 $('bNextDay').onclick = () => startDay();
-addEventListener('keydown', e => { if ((e.code === 'KeyP' || e.code === 'Escape') && state === 'play') $('bPause').onclick(); });
+$('bMute').onclick = () => setMute(!muted); setMute(muted);
+document.addEventListener('visibilitychange', () => { if (document.hidden) pauseGame(); });
+addEventListener('keydown', e => {
+  if (e.code === 'KeyM') { setMute(!muted); return; }
+  if (state === 'pause' && (e.code === 'KeyP' || e.code === 'Escape')) { $('bResume').onclick(); return; }
+  if (state !== 'play' || e.repeat) return;
+  const k = e.key.toUpperCase();
+  if (e.code === 'KeyP' || e.code === 'Escape') return pauseGame();
+  const fi = KEYS.food.indexOf(e.key); if (fi >= 0) { const t = availableFoods()[fi]; if (t) clickTray(t); return; }
+  for (const s in KEYS.sauce) if (KEYS.sauce[s] === k) return clickSauce(s);
+  for (const d in KEYS.drink) if (KEYS.drink[d] === k) return clickDrink(d);
+  if (e.code === 'Space') { e.preventDefault(); return scoopBest(); }
+  if (e.code === 'Enter') return serveBest();
+  if (e.code === 'KeyX' || e.code === 'Backspace' || e.code === 'Delete') return clickTrash();
+});
 
 // ================= CAMERA & VÒNG LẶP =================
 function updateCamera(time) {
@@ -664,8 +934,9 @@ function updateCamera(time) {
     if (!narrow) { camera.position.set(-2.4 + Math.sin(t) * 0.5, 1.65, 3.9); camera.lookAt(0.9, 1.15, 0.6); }
     return;
   }
-  if (narrow) { camera.position.set(0, 2.75, -2.75); camera.lookAt(0, 0.9, 1.3); }
-  else { camera.position.set(0, 1.78, -1.6); camera.lookAt(0, 1.08, 1.9); }
+  const many = availableFoods().length > 4 || save.up.drink > 0;
+  if (narrow) { camera.position.set(0, many ? 2.95 : 2.75, many ? -3.0 : -2.75); camera.lookAt(0, 0.9, 1.3); }
+  else { camera.position.set(0, 1.78, many ? -1.75 : -1.6); camera.lookAt(0, 1.08, 1.9); }
 }
 let last = performance.now();
 function frame(now) {
@@ -675,25 +946,32 @@ function frame(now) {
   cart.bulb.intensity = 6 + Math.sin(time * 13) * 0.25;
   chef.mixer.update(dt);
   if (state === 'play') {
-    day.t -= dt; if (day.t <= 0) { day.t = 0; endDay(); }
+    day.t -= dt;
+    if (day.rushAt > 0 && day.t <= day.rushAt) { day.rushAt = -1; setRush(true); toast('🔔 Giờ cao điểm! Khách kéo đến đông, tip cao hơn!', 2600); sfx('quest', 0.5, 0.8); }
+    if (day.rush > 0) { day.rush -= dt; if (day.rush <= 0) setRush(false); }
+    if (day.t <= 0) { day.t = 0; endDay(); }
     spawnT -= dt;
     const busy = customers.filter(c => c.state !== 'leave').length;
     if (window.__fast) spawnT = Math.min(spawnT, 0.3);
-    if (spawnT <= 0 && busy < 3) { spawnCustomer(); spawnT = Math.max(2.5, (8.5 - save.day * 0.5 - save.up.sign * 1.2) + Math.random() * 3); }
-    updateFryer(dt, time); updateCustomers(dt); updateWalkers(dt);
+    if (spawnT <= 0 && busy < queue().length) {
+      spawnCustomer();
+      const base = Math.max(2.5, (8.5 - save.day * 0.5 - save.up.sign * 1.2) + Math.random() * 3) * (1.15 - save.rep * 0.05);
+      spawnT = day.rush > 0 ? base * 0.45 : base;
+    }
+    if (state === 'play') { updateFryer(dt, time); updateCustomers(dt); updateWalkers(dt); }
     const m = Math.floor(day.t / 60), s = Math.floor(day.t % 60); $('hTime').textContent = m + ':' + String(s).padStart(2, '0');
   } else if (state === 'dayend' || state === 'menu') { updateCustomers(dt); updateWalkers(dt); }
-  updateEffects(dt); fryFx(dt, time); updateLabels(); updateCamera(time);
+  updateEffects(dt); fryFx(dt, time); updateLabels(); updateSky(dt); updateCamera(time);
   renderer.render(scene, camera);
 }
 loadAll().then(() => {
   buildStreet(); buildCart();
   chef = new Person('chef', G.chef); chef.root.position.set(-1.25, 0, -0.55); chef.root.rotation.y = 0.35; world.add(chef.root); chef.play('idle_neutral_01');
-  for (const L of lampLights) L.intensity = 14;
+  if (save) layoutCart(); else { save = defSave(); layoutCart(); save = null; }
   $('loading').style.display = 'none'; renderMenu(); show('sMenu'); requestAnimationFrame(frame);
   loadRestPeople();
 }).catch(e => { $('loading').textContent = 'Lỗi tải game: ' + e.message; console.error(e); });
-window.__g = { get state() { return state; }, get customers() { return customers; }, get fryer() { return fryer; }, cart, clickTray, clickFry, clickSauce, serve, startDay, get save() { return save; }, get day() { return day; }, matchCup, quality, toMenu, camera };
+window.__g = { get state() { return state; }, get customers() { return customers; }, get fryer() { return fryer; }, cart, clickTray, clickFry, clickSauce, clickDrink, scoopBest, serveBest, clickTrash, serve, startDay, endDay, openShop, get save() { return save; }, get day() { return day; }, matchCup, quality, toMenu, camera };
 </script>
 </body>
 </html>
