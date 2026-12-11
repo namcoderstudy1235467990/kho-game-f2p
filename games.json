@@ -121,23 +121,26 @@
   "slug": "ngon-den-rung-suong",
   "title": "Ngọn Đèn Rừng Sương",
   "genre": "Nhập vai · Phiêu lưu",
-  "desc": "Lam rời Làng Đom Đóm đi tìm ba mảnh Tàn Lửa và người thầy mất tích. Chiến đấu, lên cấp và đối đầu Cóc Chúa trong Đền Sương.",
+  "desc": "Lam rời Làng Đom Đóm đi tìm ba mảnh Tàn Lửa và người thầy mất tích. Chiến đấu, học chiêu lửa, rèn đồ và đối đầu Cóc Chúa trong Đền Sương.",
   "url": "games/ngon-den-rung-suong/",
   "cover": "games/ngon-den-rung-suong/cover.png",
-  "controls": "WASD di chuyển · J / chuột trái đánh · Shift lướt · E nói chuyện",
+  "controls": "WASD di chuyển · J / chuột trái đánh · Shift lướt · E nói chuyện · L/1, I/2 chiêu lửa · Q thuốc · Esc tạm dừng",
   "credit": "Đồ họa: Ninja Adventure Asset Pack — Pixel-boy & AAA (CC0)",
-  "about": "Ngọn Đèn Rừng Sương là game nhập vai hành động phiêu lưu có cốt truyện, chơi miễn phí ngay trên trình duyệt. Bạn vào vai Lam, rời Làng Đom Đóm băng qua Rừng Thì Thầm và Phế Tích Nguyệt Thạch để tìm ba mảnh Tàn Lửa, lên cấp, rèn kiếm và đánh bại các trùm. Game có đồ họa pixel, ánh sáng đèn đuốc, sương mù và chơi được cả trên điện thoại.",
+  "about": "Ngọn Đèn Rừng Sương là game nhập vai hành động phiêu lưu có cốt truyện, chơi miễn phí ngay trên trình duyệt. Bạn vào vai Lam, rời Làng Đom Đóm băng qua Rừng Thì Thầm và Phế Tích Nguyệt Thạch để tìm ba mảnh Tàn Lửa, học hai chiêu Vòng Lửa Xanh và Hỏa Cầu Cam, lên cấp và đánh bại các trùm. Quái rơi Đom Đóm để bạn mua thuốc, mài kiếm và may giáp ở lò rèn của chú Khang. Bạn có thể giúp Bé Mì tìm Hoa Nguyệt Quang, rồi thử sức trong Hang Đom Đóm với từng đợt quái. Game có 3 mức độ khó, nhạc nền theo từng vùng, đồ họa pixel với ánh sáng đèn đuốc và sương mù, tự lưu tiến độ và chơi được cả trên điện thoại.",
   "keywords": "game nhập vai, game phiêu lưu, game hành động, game pixel, game RPG online",
   "genre_en": "Action RPG",
   "highlights": [
    "Cốt truyện phiêu lưu: Lam đi tìm ba mảnh Tàn Lửa và người thầy mất tích",
    "Hành trình qua Làng Đom Đóm, Rừng Thì Thầm, Phế Tích Nguyệt Thạch",
-   "Chiến đấu, lên cấp, rèn kiếm và đánh bại các trùm",
+   "Hai chiêu lửa: Vòng Lửa Xanh và Hỏa Cầu Cam",
+   "Lò rèn của chú Khang: dùng Đom Đóm mua thuốc, mài kiếm, may giáp",
+   "Nhiệm vụ phụ hái Hoa Nguyệt Quang cho Bé Mì",
+   "Hang Đom Đóm: đánh từng đợt quái để lập kỷ lục",
    "Đối đầu Cóc Chúa trong Đền Sương",
-   "Đồ họa pixel với ánh sáng đèn đuốc và sương mù",
-   "Chơi được cả trên điện thoại"
+   "3 mức độ khó, nhạc nền theo vùng, tự lưu và nút Tiếp tục",
+   "Đồ họa pixel với ánh sáng đèn đuốc và sương mù, chơi được trên điện thoại"
   ],
-  "howto": "Dùng WASD để di chuyển, J hoặc chuột trái để đánh, Shift để lướt và E để nói chuyện với dân làng. Hãy trò chuyện với mọi người để biết bước tiếp theo của hành trình.",
+  "howto": "Dùng WASD để di chuyển, J hoặc chuột trái để đánh, Shift để lướt và E để nói chuyện với dân làng. Khi học được chiêu lửa, bấm L hoặc 1 cho Vòng Lửa Xanh, I hoặc 2 cho Hỏa Cầu Cam, Q để uống thuốc, Esc để tạm dừng. Hãy trò chuyện với mọi người để biết bước tiếp theo, và nhớ ghé lò rèn của chú Khang khi có Đom Đóm. Game tự lưu, lần sau chỉ cần bấm Tiếp tục.",
   "who": "Hợp với người thích game nhập vai pixel có cốt truyện và khám phá.",
   "tags": [
    "Nhập vai",
@@ -145,7 +148,8 @@
    "Hành động",
    "Pixel"
   ],
-  "added": "2026-11-12"
+  "added": "2026-11-12",
+  "updated": "2026-12-11"
  },
  {
   "slug": "linh-thu-ky",
