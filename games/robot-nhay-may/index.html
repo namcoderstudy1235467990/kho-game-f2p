@@ -180,6 +180,7 @@ h2{margin:0 0 10px;font-size:28px}
   </div>
 </div>
 
+<script>addEventListener("error",function(e){var l=document.getElementById("loading");if(l&&l.style.display!=="none")l.textContent="Lỗi tải game: "+(e.message||"")+" ("+(e.lineno||"")+")";});addEventListener("unhandledrejection",function(e){var l=document.getElementById("loading");if(l&&l.style.display!=="none")l.textContent="Lỗi tải game: "+(e.reason&&e.reason.message||e.reason);});</script>
 <script type="module">
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
