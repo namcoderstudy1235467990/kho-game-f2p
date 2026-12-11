@@ -180,7 +180,7 @@ h2{margin:0 0 10px;font-size:28px}
   </div>
 </div>
 
-<script>addEventListener("error",function(e){var l=document.getElementById("loading");if(l&&l.style.display!=="none")l.textContent="Lỗi tải game: "+(e.message||"")+" ("+(e.lineno||"")+")";});addEventListener("unhandledrejection",function(e){var l=document.getElementById("loading");if(l&&l.style.display!=="none")l.textContent="Lỗi tải game: "+(e.reason&&e.reason.message||e.reason);});</script>
+<script>addEventListener("error",function(e){var l=document.getElementById("loading");if(l&&l.style.display!=="none")l.textContent=/WebGL/i.test(e.message||"")?"Trình duyệt hoặc máy này chưa bật đồ hoạ 3D (WebGL), nên game chưa chạy được. Hãy thử Chrome, Edge hoặc Safari bản mới.":"Lỗi tải game: "+(e.message||"")+" ("+(e.lineno||"")+")";});addEventListener("unhandledrejection",function(e){var l=document.getElementById("loading");if(l&&l.style.display!=="none")l.textContent="Lỗi tải game: "+(e.reason&&e.reason.message||e.reason);});</script>
 <script type="module">
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -455,7 +455,7 @@ const LEVELS = [
    L.k('sl', 0, 0.5, -3.8, 1.4); L.coin(0, 1.05, -3.8);
    L.k('sLL', 0, 0.5, -7.6, 1.2); L.spring(0, 0.5, -7.6); L.line(0, 2.8, -8.2, 0, 5, -9.8, 3);
    L.k('sL', 0, 5, -11.8, 1.3); L.check(0.8, 5, -11.4); L.d('tree-pine-snow', -0.85, 5, -12.6, 0.9);
-   L.mk('mvb', -3, 5, -15.6, 3, 5, -15.6, 4.5, 1.8, { sy: 0.6 }); L.coin(0, 5.55, -15.6);
+   L.mk('mvb', -3, 5, -15.6, 3, 5, -15.6, 5, 2, { sy: 0.6 }); L.coin(0, 5.55, -15.6);
    L.k('sLL', 0, 5, -19.4, 1.1); L.enemy(-0.9, 5.9, -19.6, 0.9, 5.9, -19.6, 3.2);
    L.k('sl', 0, 5, -22.6, 1.2); L.spring(0, 5, -22.6);
    L.line(1.4, 8.4, -22.6, 3.0, 9.9, -22.6, 2);
@@ -480,7 +480,7 @@ const LEVELS = [
    L.k('sHex', 4.4, 3.2, -20.6, 1.4); L.coin(4.4, 3.75, -20.6);
    L.k('sHex', 1.6, 3.9, -22.4, 1.4); L.coin(1.6, 4.45, -22.4);
    L.k('sHex', -1.2, 4.6, -24.2, 1.4); L.coin(-1.2, 5.15, -24.2);
-   L.k('sLL', -1.2, 4.6, -28.2, 1.3, { ice: 1 }); L.check(-0.3, 4.6, -27.6);
+   L.k('sLL', -1.2, 4.6, -28.2, 1.3); L.check(-0.3, 4.6, -27.6);
    L.k('sl', -4.7, 5.6, -28.2, 1); L.gem(-4.7, 5.6, -28.2);
    L.mk('mvb', -1.2, 4.6, -31.6, 3.2, 4.6, -31.6, 4, 1.8, { sy: 0.6 }); L.coin(1, 5.15, -31.6);
    L.k('sLL', 3.2, 4.6, -35.2, 1.4); L.heart(3.2, 4.6, -35.4); L.d('tree-snow', 4.2, 4.6, -36.1, 0.7);
@@ -512,7 +512,7 @@ const LEVELS = [
    for (const z of [-4.6, -7, -9.4]) L.k('iron', 0, 0.5, z, 2.4, { sy: 2.4 });
    L.saw(-1.5, 1.0, -7, 1.5, 1.0, -7, 2.4); L.line(0, 1.05, -4, 0, 1.05, -10, 4);
    L.k('gLL', 0, 0.5, -12.8, 1.3); L.check(0.9, 0.5, -12.4);
-   [-15.2, -17.28, -19.36].forEach((z, i) => { L.k('gL', 0, 0.5, z, 1); L.spikes(-0.52, 0.5, z, -i * 0.5); L.spikes(0.52, 0.5, z, -i * 0.5); });
+   [-15.2, -17.28, -19.36].forEach((z, i) => { L.k('gL', 0, 0.5, z, 1); L.spikes(-0.52, 0.5, z, 0); L.spikes(0.52, 0.5, z, 0); });
    L.line(0, 1.6, -15.2, 0, 1.6, -19.36, 3);
    L.k('gLL', 0, 0.5, -23.6, 1.3); L.star(0.5, 0.5, -23.9); L.d('mushrooms', -0.9, 0.5, -24.4);
    L.mk('mv', 0, 0.5, -27.4, 0, 2.8, -27.4, 3.2, 1.8, { sy: 1.6 });
@@ -547,7 +547,7 @@ const LEVELS = [
    L.mk('mvb', 0, 1.4, -30.4, 0, 1.4, -34.4, 3.5, 1.8, { sy: 0.6 }); L.coin(0, 1.95, -32.4);
    L.k('gLL', 0, 1.4, -38.2, 1.6, { sy: 2 }); L.goal(0, 1.4, -39.2); L.d('tree', -1.25, 1.4, -37.1, 0.8); L.d('flowers', 1.1, 1.4, -37.2);
   }},
- { name: 'Trùm Rô-bốt Khổng Lồ', par: 120, boss: true, tips: [[-2, 'Vua Rô-bốt ở phía trước! Thấy sóng đỏ lan ra thì nhảy lên để tránh.'], [-8.6, 'Khi Vua Rô-bốt đập xuống và choáng váng, nhảy lên đầu nó! Cần 3 lần.']],
+ { name: 'Trùm Rô-bốt Khổng Lồ', par: 120, boss: true, tips: [[-2, 'Vua Rô-bốt ở phía trước! Thấy sóng đỏ lan ra thì nhảy lên để tránh.'], [-8.6, 'Khi Vua Rô-bốt đập xuống và choáng váng, NHẢY ĐÔI lên đầu nó! Cần 3 lần.']],
   build(L) {
    L.k('gLL', 0, 0.5, 0, 1.6, { sy: 2 });
    L.k('iron', 0, 0.5, -4.4, 2.4, { sy: 2.4 }); L.k('iron', 0, 0.5, -6.8, 2.4, { sy: 2.4 }); L.heart(0, 0.5, -6.8);
@@ -637,8 +637,8 @@ const L = {
     addCol({ shape: 'box', x, z, hx: 0.9, hz: 0.9, y0: y, y1: y + 1.1, obj: o, bounce: 15, baseSY: 1.1 });
   },
   spring(x, top, z) {
-    const o = kclone('spring'); o.scale.setScalar(1.3); o.position.set(x, top, z); world.add(o);
-    addCol({ shape: 'box', x, z, hx: 0.45, hz: 0.45, y0: top, y1: top + 0.6, obj: o, bounce: 16.6, baseSY: 1.3, spring: true });
+    const o = kclone('spring'); o.scale.setScalar(1.5); o.position.set(x, top - 0.36, z); world.add(o);
+    addCol({ shape: 'box', x, z, hx: 0.55, hz: 0.55, y0: top, y1: top + 0.34, obj: o, bounce: 17.2, baseSY: 1.5, spring: true });
   },
   coin(x, y, z) {
     const o = clone('coin'); o.position.set(x, y - 0.2, z); o.rotation.y = Math.random() * 6; world.add(o);
@@ -972,7 +972,8 @@ function stepPlayer(dt) {
     else if (p.jumps < 2) { p.vel.y = DJUMP; p.jumps = 2; p.buffer = 0; sfx('jump_b', 0.5, 1.15); spawnDust(p.pos, 5); p.squash = -0.2; }
   }
   const held = keys.Space || keys.KeyJ || keys.KeyK || jumpHeld;
-  const g = (p.vel.y > 0 && !held) ? GRAV * 1.7 : GRAV;
+  if (p.vel.y <= 0) p.bounced = false;
+  const g = (p.vel.y > 0 && !held && !p.bounced) ? GRAV * 1.7 : GRAV;
   p.vel.y = Math.max(p.vel.y - g * dt, -22);
 
   // ---- trục đứng
@@ -984,7 +985,7 @@ function stepPlayer(dt) {
       p.pos.y = c.y1; p.onGround = true; p.ground = c;
       if (c.boss) { bossHit(); p.vel.y = 12; p.onGround = false; p.ground = null; p.jumps = 1; continue; }
       if (c.bounce) {
-        p.vel.y = c.bounce; p.onGround = false; p.ground = null; p.jumps = 1; c.squash = 1; p.squash = -0.35;
+        p.vel.y = c.bounce; p.onGround = false; p.ground = null; p.jumps = 1; c.squash = 1; p.squash = -0.35; p.bounced = true;
         if (c.spring) sfx('spring', 0.6); else sfx('jump_b', 0.6, 0.7);
         continue;
       }
@@ -999,9 +1000,15 @@ function stepPlayer(dt) {
 
   // ---- trục ngang
   p.pos.x += p.vel.x * dt; p.pos.z += p.vel.z * dt;
+  const canStep = p.onGround;
   for (const c of colliders) {
     if (c.gone) continue;
     if (p.pos.y >= c.y1 - 0.03 || p.pos.y + HGT <= c.y0 + 0.03) continue;
+    // bước lên bậc thấp (lò xo, mép bục) mà không cần nhảy
+    if (canStep && !c.boss && c.y1 - p.pos.y < 0.36) {
+      if (horizOverlap(c, p.pos.x, p.pos.z, c.shape === 'cyl' ? 0.05 : RAD * 0.6)) { p.pos.y = c.y1 + 0.001; p.vel.y = Math.min(p.vel.y, 0); }
+      continue;
+    }
     pushOut(c, p.pos, RAD);
   }
   if (p.pos.y < lowestY - 9) hurt(true);
@@ -1097,6 +1104,7 @@ function bossHit() {
   if (b.hp <= 0) { b.st = 'dead'; b.t = 0; bossSay('Hạ gục Vua Rô-bốt rồi! Giỏi quá!'); return; }
   b.st = 'hit'; b.t = 0;
   bossSay(b.hp === 2 ? 'Trúng rồi! Còn 2 lần nữa!' : 'Trúng! Chỉ còn 1 lần nữa thôi!');
+  L.heart(b.cx + (b.hp === 2 ? -3.6 : 3.6), b.top, b.cz + 3.4); sparkle(new THREE.Vector3(b.cx + (b.hp === 2 ? -3.6 : 3.6), b.top + 0.8, b.cz + 3.4), 0xff7a8a, 8);
   const T = b.top + 0.9;
   if (b.hp === 2) makeEnemy(b.cx - 4.2, T, b.cz - 4, b.cx + 4.2, T, b.cz - 4, 3.4);
   else { makeEnemy(b.cx - 4.2, T, b.cz + 3.6, b.cx + 4.2, T, b.cz + 3.6, 3); makeEnemy(b.cx + 3.8, T, b.cz - 4.2, b.cx + 3.8, T, b.cz + 4.2, 3.6); }
@@ -1148,7 +1156,7 @@ function updateBoss(dt, time) {
     if (b.t > 1.4) {
       sfx('enemy_destroy', 0.8, 0.7); sfx('break', 0.7);
       breakFx(b.pos.clone().setY(b.top + 1.2), 14, 2, 1.2); sparkle(b.pos.clone().setY(b.top + 1.5), 0xffe27a, 14);
-      for (let i = 0; i < BOSS_COINS; i++) { const a = i / BOSS_COINS * 6.28; setTimeout(() => popCoin(new THREE.Vector3(b.pos.x + Math.cos(a), b.top + 1.4, b.pos.z + Math.sin(a)), Math.cos(a) * 2, Math.sin(a) * 2), i * 90); }
+      for (let i = 0; i < BOSS_COINS; i++) { const a = i / BOSS_COINS * 6.28; popCoin(new THREE.Vector3(b.pos.x + Math.cos(a), b.top + 1.4, b.pos.z + Math.sin(a)), Math.cos(a) * 2.5, Math.sin(a) * 2.5); }
       world.remove(b.o); world.remove(b.sh); world.remove(b.warn); for (const s of b.dizzy) world.remove(s);
       for (const e of enemies) if (e.alive) { e.alive = false; e.dieT = 0.6; world.remove(e.sh); }
       if (goal) { goal.active = true; goal.o.visible = goal.halo.visible = true; sparkle(goal.pos.clone().setY(goal.pos.y + 2), 0xffe27a, 12); }
@@ -1251,7 +1259,7 @@ function updateWorld(dt, time) {
   }
   // gai bẫy
   for (const tr of traps) {
-    const t = ((time + tr.phase) % tr.period + tr.period) % tr.period, upT = tr.period * 0.55;
+    const t = ((time + tr.phase) % tr.period + tr.period) % tr.period, upT = tr.period * 0.6;
     const want = t > upT ? 1 : 0; const warn = !want && t > upT - 0.45;
     tr.up += (want - tr.up) * Math.min(1, dt * (want ? 18 : 8));
     tr.o.position.y = tr.top - 0.25 * tr.s * (1 - tr.up) + (warn ? 0.05 + Math.sin(time * 50) * 0.03 : 0);
@@ -1590,7 +1598,7 @@ loadAll().then(() => {
   loadingEl.style.display = 'none';
   requestAnimationFrame(frame);
 }).catch(err => { loadingEl.textContent = 'Lỗi tải game: ' + err.message; console.error(err); });
-window.__game = { groundBelow, jump: () => { jumpPressed = true; }, player, get state() { return state; }, startLevel, LEVELS, get colliders() { return colliders; }, get coins() { return coins; }, get items() { return items; }, get boss() { return boss; }, keys, save };
+window.__game = { groundBelow, jump: () => { jumpPressed = true; }, player, get state() { return state; }, startLevel, LEVELS, get colliders() { return colliders; }, get coins() { return coins; }, get items() { return items; }, get boss() { return boss; }, get hazards() { return hazards; }, get traps() { return traps; }, get enemies() { return enemies; }, get wave() { return wave; }, keys, save };
 </script>
 </body>
 </html>
