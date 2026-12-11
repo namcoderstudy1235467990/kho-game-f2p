@@ -354,7 +354,7 @@ for t in CAT_PAGES:
 </div>
 <div class="ad-slot" aria-label="Quảng cáo"></div>
 <div class="info">
-<section><h2>Giới thiệu các game {E(t.lower())}</h2>{detail}</section>
+<section><h2>Giới thiệu các game {E(t if t.isupper() else t.lower())}</h2>{detail}</section>
 <section><h2>Thể loại khác</h2><ul>{other}<li><a href="../">Tất cả game trong {NAME}</a></li></ul></section>
 </div>
 </main>
